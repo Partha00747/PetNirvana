@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Dog Food</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="BirdFood.css">
+  <style>
+    .cartIcon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cartCount {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .cartDrop {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      min-width: 300px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .cartItem {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header class="topBar">
+      <div class="brandMark">🐾 PetNirvana</div>
+      <nav>
+        <ul class="navLinks">
+          <li><a href="../Pet/HomePage.html">Home</a></li>
+          <li class="navDrop">
+            <a href="#" class="dropBtn">Pet Food ▼</a>
+            <div class="dropMenu">
+              <a href="./DogFood.html">Dog Food</a>
+              <a href="./CatFood.html">Cat Food</a>
+              <a href="./FishFood.html">Fish Food</a>
+              <a href="./BirdFood.html">Bird Food</a>
+            </div>
+          </li>
+          <li><a href="../Pet/Toys.html">Toys</a></li>
+          <li><a href="../Pet/PetSale.html">Pet Sale</a></li>
+          <li class="cartIcon">
+            <a href="Cart.html" style="color: inherit; text-decoration: none;">
+              🛒 <span class="cartCount">{{ cartItemCount }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="foodBanner"></div>
+
+    <main class="showcaseWrap">
+      <h1 class="sectionTitle">Delicious Bird Foods</h1>
+
+      <div class="prodGrid">
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood.png" alt="Bird Food 1" />
+          <h3>Fruit Mix Chirps</h3>
+          <p>Balanced pellets with vitamins for strong bones and energetic chirps.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(13)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood2.png" alt="Bird Food 2" />
+          <h3>Parrot Food</h3>
+          <p>A flavorful blend of seeds ideal for parrots.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(14)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood3.png" alt="Bird Food 3" />
+          <h3>Cocktail FruitBlend </h3>
+          <p>A flavorful blend of seeds ideal for cockatiels.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(15)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood4.png" alt="Bird Food 4" />
+          <h3>Premium Budgie Food Mix</h3>
+          <p>100% natural millets for daily nutrition and digestive health.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(16)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood5.png" alt="Bird Food 5" />
+          <h3>Sunflower Snack Bites</h3>
+          <p>Crunchy sunflower seeds birds love, rich in healthy fats.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(17)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood9.png" alt="Bird Food 6" />
+          <h3>Budgies Food</h3>
+          <p>Fortified with omega-3s for radiant plumage and faster molt recovery.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(18)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood7.png" alt="Bird Food 7" />
+          <h3>Sparrow . Finch . Pigeon</h3>
+          <p> Crunchy grains and seeds promoting beak strength and healthy eating habits.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(19)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="prodCard">
+          <img src="./Images/Bird Food/BirdFood8.png" alt="Bird Food 8" />
+          <h3>Cocktail & Lovebird Food</h3>
+          <p>Enriched seeds to boost immunity and feather shine naturally.</p>
+          <div class="prodBtns">
+            <button>Buy Now</button>
+            <button @click="addToCart(20)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 PetNirvana. All rights reserved. Created by Partha ❤️
+      </p>
+    </footer>
+
+    <script>
+      const { createApp } = Vue;
+      const products = {
+        13: { id: 13, name: 'Fruit Mix Chirps, 1Kg', price: 399 },
+        14: { id: 14, name: 'Parrot Food, 1kg', price: 499 },
+        15: { id: 15, name: 'Cocktail FruitBlend , 1Kg', price: 599 },
+        16: { id: 16, name: 'Premium Budgie Food Mix, 1kg', price: 499 },
+        17: { id: 17, name: 'Sunflower Snack Bites, 1Kg', price: 399 },
+        18: { id: 18, name: 'Budgies Food, 1kg', price: 299 },
+        19: { id: 19, name: 'Sparrow . Finch . Pigeon, 1Kg', price: 799 },
+        20: { id: 20, name: 'Cocktail & Lovebird Food, 1kg', price: 799 },
+      };
+
+      createApp({
+        data() {
+          return {
+            cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+            showCart: false
+          }
+        },
+        computed: {
+          cartItemCount() {
+            return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+          },
+          cartTotal() {
+            return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          }
+        },
+        methods: {
+          addToCart(productId) {
+            const existing = this.cartItems.find(item => item.id === productId);
+            if (existing) {
+              existing.quantity++;
+            } else {
+              this.cartItems.push({
+                ...products[productId],
+                quantity: 1
+              });
+            }
+            this.saveCart();
+          },
+          removeItem(item) {
+            this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+            this.saveCart();
+          },
+          toggleCart() {
+            this.showCart = !this.showCart;
+          },
+          saveCart() {
+            localStorage.setItem('petnirvana-cart', JSON.stringify(this.cartItems));
+          }
+        },
+        mounted() {
+          document.addEventListener('click', (e) => {
+            if (!this.$el.contains(e.target)) {
+              this.showCart = false;
+            }
+          });
+        }
+      }).mount('#app');
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Cabin+Sketch:wght@400;700&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fredericka+the+Great&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Metamorphous&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nerko+One&family=Oxanium:wght@200..800&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Syne+Mono&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  text-align: center;
+}
+
+.histSec {
+  position: relative;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.brandMark {
+  margin-left: -30px;
+  padding-bottom: 20px;
+  color: rgb(0, 0, 0);
+  font-size: 2em;
+  font-weight: bold;
+  user-select: none;
+  font-family: "Aclonica", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.histText {
+  width: 50%;
+  text-align: justify;
+  padding: 20px;
+}
+
+.histText h2 {
+  font-family: "Syne Mono", monospace;
+  font-size: 2em;
+}
+
+.histSL {
+  width: 45%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sliderCont {
+  position: relative;
+  width: 100%;
+}
+
+.muteBtn {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 8px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.muteBtn:hover {
+  background-color: rgba(255, 165, 0, 0.9);
+  transform: scale(1.05);
+}
+
+.sliderVid {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 5px solid #333;
+}
+
+@media (max-width: 768px) {
+  .histSL {
+    width: 80%;
+  }
+}
+
+header {
+  background-color: #2ac4b76d;
+  padding: 15px 0;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+header nav ul li {
+  position: relative;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+header nav ul li a,
+header nav ul li .dropBtn {
+  text-decoration: none;
+  color: rgb(8, 76, 139);
+  font-size: 1.2em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.3s;
+}
+
+header nav ul li a:hover,
+header nav ul li .dropBtn:hover {
+  color: #ee2677;
+}
+
+.dropMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: #97e7f7ae;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  padding: 8px 0;
+}
+
+.dropMenu li {
+  margin: 0;
+}
+
+.dropMenu li a {
+  display: block;
+  padding: 10px 20px;
+  color: #333;
+  font-size: 1em;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dropMenu li a:hover {
+  background-color: #929bdc;
+  color: #010101;
+}
+
+.navDrop.open .dropMenu {
+  display: block;
+}
+
+.dropIcon {
+  margin-left: 6px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.whyChoose {
+  padding: 50px 20px;
+  margin-bottom: -60px;
+}
+
+.histSec,
+.leadSec,
+.contactSec,
+.careersSec,
+.openingsSec,
+.faqSec {
+  background-color: #f9f9f9;
+  padding: 40px;
+  margin-bottom: 40px;
+  border-radius: 8px;
+}
+
+.brandsCertSec {
+  background-color: #f0f8ff;
+  padding: 50px 20px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+.brandsCertSec h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  font-family: "Metamorphous", serif;
+}
+
+.brandsCertSec p {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: #555;
+  font-family: "Mali", cursive;
+}
+
+.brandLogos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.brandItem {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.brandItem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.brandImg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.brandItem:hover .brandImg {
+  transform: scale(1.05);
+}
+
+.brandInfo {
+  margin-top: 20px;
+}
+
+.brandInfo h3 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: rgb(61, 57, 182);
+}
+
+.brandInfo p {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.certs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.certImg {
+  width: 50px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.certImg:hover {
+  transform: scale(1.1);
+}
+
+.openingsSec {
+  background-color: #2374d80d;
+  padding: 50px 20px;
+}
+
+.openingsSec h2 {
+  margin-bottom: 28px;
+  font-family: "Metamorphous", serif;
+  font-size: 2em;
+}
+
+.jobList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.jobCard {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.jobCard h3 {
+  font-size: 1.5em;
+  color: #333;
+  margin-bottom: 7px;
+}
+
+.jobCard p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.applyBtn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+  font-size: 1em;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+}
+
+.applyBtn:hover {
+  background-color: #fc440f;
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.applyBtn:active {
+  transform: scale(1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.faqSec {
+  background-color: #8ac4ff33;
+  padding: 50px 20px;
+}
+
+.faqSec h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5em;
+  margin-bottom: 50px;
+  color: #022e86;
+}
+
+.faqItem {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.faqItem:hover {
+  transform: scale(1.02);
+}
+
+.faqQ {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #1e3828;
+  transition: color 0.3s ease;
+}
+
+.faqQ:hover {
+  color: #19c70c;
+}
+
+.faqArrow {
+  font-size: 1.5em;
+  transition: transform 0.3s ease;
+}
+
+.faqAns {
+  display: none;
+  font-size: 1.1em;
+  margin-top: 10px;
+  color: #555;
+  padding-top: 10px;
+  transition: max-height 0.5s ease;
+  text-align: justify;
+}
+
+.faqAns.open {
+  display: block;
+  max-height: 300px;
+  padding-bottom: 10px;
+}
+
+.contactSec {
+  background: #fff1e664;
+}
+
+.contactSec h2 {
+  margin-bottom: 10px;
+  font-family: "Metamorphous", serif;
+  font-size: 2em;
+}
+
+.contactSec h4 {
+  margin-bottom: 30px;
+  font-family: "Mali", cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+.contactMeth {
+  display: flex;
+  justify-content: space-around;
+  gap: 30px;
+}
+
+.contactMeth h3 {
+  font-family: "Aclonica", sans-serif;
+  font-weight: 400;
+  color: #00366cb0;
+  font-size: 1.3em;
+}
+
+.contactMeth div {
+  width: 30%;
+}
+
+.contactMeth a {
+  color: rgba(255, 0, 81, 0.791);
+}
+
+#career-dropdown {
+  padding: 10px;
+  font-size: 1.1em;
+  border-radius: 5px;
+  width: 200px;
+}
+
+.careersSec {
+  background: #c4fff91d;
+}
+
+.careersSec h2 {
+  margin-bottom: 10px;
+  font-family: "Metamorphous", serif;
+  font-size: 1.8em;
+  font-weight: 800;
+}
+
+.careersSec p {
+  margin-bottom: 25px;
+  font-family: "Mali", cursive;
+  font-size: 1.2em;
+}
+
+.leadSec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  background-color: #f8f9fa;
+  padding: 50px 20px;
+  margin: 40px 20px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.histText h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: rgb(0, 113, 158);
+}
+
+.histText p {
+  font-family: "MuseoModerno", sans-serif;
+}
+
+.leadImg {
+  margin-left: 20px;
+  width: 35%;
+  padding: 10px;
+  border: 5px solid #432818;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: slideInLeft 1.2s ease-out forwards;
+}
+
+.leadCont h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-family: "Syne Mono", monospace;
+  font-size: 2em;
+  color: rgb(0, 113, 158);
+}
+
+.leadCont p {
+  margin-right: 40px;
+  font-family: "MuseoModerno", sans-serif;
+}
+
+.leadImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leadCont {
+  text-align: justify;
+  width: 50%;
+  opacity: 0;
+  transform: translateX(100%);
+  animation: slideInRight 1.2s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+footer {
+  background-color: #0e1015;
+  color: white;
+  padding: 20px;
+}
+
+footer ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+footer ul li {
+  display: inline;
+}
+
+footer ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1em;
+}
+
+footer ul li a:hover {
+  color: #4CAF50;
+}

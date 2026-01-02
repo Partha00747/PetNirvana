@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Cabin+Sketch:wght@400;700&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fredericka+the+Great&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nerko+One&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Fugaz+One&family=Lacquer&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Benne&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Fugaz+One&family=Gafata&family=Lacquer&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Vibes&display=swap');
+
+* {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --all-transition: 1s ease;
+    --opacity-transition: .3s ease;
+}
+
+body {
+    background: #3674be;
+    min-height: 100vh;
+    overflow: hidden;
+    transition: var(--all-transition);
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    left: 3.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 700px;
+    background: rgba(255, 255, 255, .8);
+    border-radius: 50%;
+    filter: blur(200px);
+}
+
+.imgWrap {
+    left: -72%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1300px;
+    height: 1300px;
+}
+
+.imgWrap .imgList {
+    height: inherit;
+    transform: rotate(-120deg);
+}
+
+.imgList .imgSlider {
+    height: inherit;
+    transition: var(--all-transition);
+}
+
+.imgSlider .imgItem {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(calc(-360deg / 6 * var(--i))) scale(.8);
+    transform-origin: 650px;
+    transition: var(--all-transition);
+}
+
+.imgSlider .imgItem.active {
+    transform: translateY(-50%) rotate(calc(-360deg / 6 * var(--i))) scale(0.9) translateX(-65%);
+    z-index: 1;
+}
+
+.imgItem .imgInner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--all-transition);
+}
+
+.imgItem .imgInner img {
+    transform: rotate(calc(360deg / 6 * var(--i))) rotate(120deg);
+    filter: blur(8px);
+    transition: var(--all-transition);
+}
+
+.imgItem.active .imgInner img {
+    filter: blur(0);
+}
+
+.infoWrap {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 420px;
+    padding-top: 37px;
+}
+
+.infoWrap .infoCard {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 40px 0 0 40px;
+    padding: 0 70px;
+    color: #FCE7C8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateX(100%);
+    opacity: 0;
+    box-shadow: none;
+    transition: transform var(--all-transition), opacity var(--opacity-transition), box-shaow var(--all-transition);
+}
+
+.infoWrap .infoCard.active {
+    transform: translateX(0);
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .2);
+}
+
+.infoCard h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 30px
+}
+
+.infoCard h2:nth-child(2) {
+    margin: 20px 0;
+}
+
+.colors span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.colors span.active {
+    outline: 3px solid #fff;
+}
+
+.colors span:nth-child(1) {
+    background: #3674be;
+}
+
+.colors span:nth-child(2) {
+    background: #d26181;
+}
+
+.colors span:nth-child(3) {
+    background: #ceb13d;
+}
+
+.colors span:nth-child(4) {
+    background: #c6414c;
+}
+
+.colors span:nth-child(5) {
+    background: #171f2b;
+}
+
+.colors span:nth-child(6) {
+    background: #50aa61;
+}
+
+.infoCard p {
+    font-size: 16px;
+    margin: 5px 0 25px;
+    font-family: "MuseoModerno", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.infoCard .actBtn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 180px;
+    height: 47px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    font-size: 16px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.infoCard .actBtn:hover {
+    background: #333;
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.navArrows {
+    position: absolute;
+    left: 23%;
+    bottom: 7%;
+    width: 150px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+.navArrows span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 30px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.navArrows span:hover {
+    background: #fff;
+    color: #333;
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    position: relative;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.brandMark {
+    font-family: "Aclonica", sans-serif;
+    letter-spacing: 2px;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.navLinks a {
+    margin-left: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.navLinks a:hover {
+    color: #ffd369;
+}
+
+.navLinks .navDrop {
+    display: inline-block;
+    position: relative;
+}
+
+.navLinks .dropBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    margin-left: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+.navLinks .dropBtn:hover {
+    color: #ffd369;
+}
+
+.dropIcon {
+    margin-left: 5px;
+}
+
+.dropMenu {
+    display: none;
+    position: absolute;
+    background-color: #00749b3b;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 8px 0;
+}
+
+.dropMenu a {
+    display: block;
+    padding: 10px 20px;
+    margin: 6px 10px;
+    border: 2px solid #ff0000;
+    border-radius: 25px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    background-color: #ffffff;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.dropMenu a:hover {
+    background-color: #4d7baf;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.navDrop.open .dropMenu {
+    display: block;
+}
+
+footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    z-index: 999;
+}

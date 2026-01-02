@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+#background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 1;
+  /* Adjust for overlay effect if desired */
+}
+
+/* Header */
+
+
+.main-header .logo {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #ffffff;
+  font-family: "Aclonica", sans-serif;
+}
+
+.main-header nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #bce5c6;
+  position: relative;
+  font-weight: 600;
+}
+
+.main-header nav a:hover {
+  color: #ffffff;
+}
+
+/* Checkout Progress */
+.checkout-progress {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  font-size: 16px;
+  color: #000000;
+  font-weight: 600;
+}
+
+.checkout-progress .step.active {
+  font-weight: bold;
+  color: #ffddd6;
+}
+
+.checkout-progress .divider {
+  margin: 0 0.5rem;
+}
+
+/* Payment Container */
+.payment-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  font-family: "Marko One", serif;
+  color: #ffffff;
+  text-align: center;
+}
+
+.payment-methods {
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+.payment-option {
+  margin: 1rem 0;
+}
+
+.payment-option label {
+  font-family: "Mali", cursive;
+}
+
+.payment-option input {
+  margin-right: 10px;
+
+}
+
+.payment-summary {
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+.payment-summary h2 {
+  text-align: center;
+  font-family: "Marko One", serif;
+  color: #ffffff;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.summary-row.total {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+button.confirm-payment-btn {
+  background: #28a745;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+button.confirm-payment-btn:hover {
+  background: #218838;
+}
+
+
+.main-header {
+  background: rgba(228, 228, 228, 0.25);
+  /* semi-transparent */
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  /* for Safari */
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: static;
+  top: 0;
+  z-index: 1000;
+}
+
+footer {
+  background: rgba(255, 255, 255, 0.25);
+  /* semi-transparent */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(1px);
+  /* for Safari */
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  padding: 1rem;
+  color: #000000;
+  font-weight: 600;
+}
+
+.payment-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: rgba(110, 103, 103, 0.25);
+  /* semi-transparent */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+}

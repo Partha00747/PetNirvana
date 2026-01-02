@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dog Vaccination Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="vaccine.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav-bar">
+      <div class="nav-group nav-left">
+        <a href="./HomePage.html" class="nav-btn">Home</a>
+        <a href="./WhyUs.html" class="nav-btn">About</a>
+      </div>
+      <h1 class="header-title">🐾 PetNirvana</h1>
+      <div class="nav-group nav-right">
+        <a href=".//vaccineCat.html" class="nav-btn">Cat Vaccination</a>
+        <a href="./" class="nav-btn">Login</a>
+
+      </div>
+    </nav>
+  </header>
+
+
+  <div class="video-section">
+    <video src="./Video/vd99.mp4" autoplay muted playsinline loop></video>
+    <div class="video-heading-overlay">
+      <div>Dog Vaccination Guide</div>
+      <div class="prescription-upload-inside">
+        <h5>Upload Your Prescription</h5>
+        <input type="file" id="prescription" name="prescription" accept=".jpg,.jpeg,.png,.pdf">
+        <label for="prescription">Choose file</label>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="vaccine-showcase">
+    <h3>Essential Vaccines for Your Dog</h3>
+    <div class="vaccine-list">
+
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac1.jpg" alt="DHPP Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>DHPP (5-in-1 Vaccine)</h4>
+          <p><strong>Purpose:</strong> Protects against Distemper, Hepatitis, Parvovirus, Parainfluenza.</p>
+          <p><strong>Duration:</strong> Puppy series, then booster every 1-3 years.</p>
+          <p><strong>Recommended Age:</strong> Start at 6-8 weeks, repeat every 2-4 weeks until 16 weeks old, then
+            boosters.</p>
+          <p><strong>Notes:</strong> Core vaccine, essential for all dogs.</p>
+
+          <div class="price-row">
+            <span class="local-price">₹1200</span>
+            <span class="our-price">₹950</span>
+            <span class="discount-badge">-21%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vaccine 2: Rabies -->
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac2.jpg" alt="Rabies Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>Rabies Vaccine</h4>
+          <p><strong>Purpose:</strong> Prevents rabies, a fatal viral disease transmissible to humans.</p>
+          <p><strong>Duration:</strong> First at 12-16 weeks, then booster every 1-3 years.</p>
+          <p><strong>Recommended Age:</strong> 12-16 weeks and older.</p>
+          <p><strong>Notes:</strong> Legally required in most areas.</p>
+          <div class="price-row">
+            <span class="local-price">₹900</span>
+            <span class="our-price">₹650</span>
+            <span class="discount-badge">-28%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vaccine 3: Leptospirosis -->
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac3.jpg" alt="Leptospirosis Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>Leptospirosis Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against Leptospira bacteria, which can cause severe kidney or liver
+            disease.</p>
+          <p><strong>Duration:</strong> Annually.</p>
+          <p><strong>Recommended Age:</strong> 12 weeks and older.</p>
+          <p><strong>Notes:</strong> Recommended for dogs in high-risk areas.</p>
+          <div class="price-row">
+            <span class="local-price">₹800</span>
+            <span class="our-price">₹600</span>
+            <span class="discount-badge">-25%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vaccine 4: Bordetella -->
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac4.jpeg" alt="Bordetella Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>Bordetella Vaccine</h4>
+          <p><strong>Purpose:</strong> Prevents kennel cough, a highly contagious respiratory disease.</p>
+          <p><strong>Duration:</strong> Annually or every 6 months for social/boarding dogs.</p>
+          <p><strong>Recommended Age:</strong> 8 weeks and older.</p>
+          <p><strong>Notes:</strong> Often required for boarding, daycare, or grooming.</p>
+          <div class="price-row">
+            <span class="local-price">₹700</span>
+            <span class="our-price">₹500</span>
+            <span class="discount-badge">-29%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vaccine 5: Canine Influenza -->
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac5.jpg" alt="Canine Influenza Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>Canine Influenza Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against canine influenza (dog flu), a contagious respiratory infection.
+          </p>
+          <p><strong>Duration:</strong> Annually.</p>
+          <p><strong>Recommended Age:</strong> 6-8 weeks and older.</p>
+          <p><strong>Notes:</strong> Recommended for dogs in group settings or outbreak areas.</p>
+          <div class="price-row">
+            <span class="local-price">₹1100</span>
+            <span class="our-price">₹850</span>
+            <span class="discount-badge">-23%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vaccine 6: Lyme Disease -->
+      <div class="vaccine-card" data-aos="fade-up">
+        <div class="vaccine-img">
+          <img src="./Medicines/dgvac6.jpg" alt="Lyme Disease Vaccine">
+        </div>
+        <div class="vaccine-info">
+          <h4>Lyme Disease Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against Lyme disease, transmitted by ticks.</p>
+          <p><strong>Duration:</strong> Annually.</p>
+          <p><strong>Recommended Age:</strong> 12 weeks and older.</p>
+          <p><strong>Notes:</strong> Recommended for dogs in tick-prone areas.</p>
+          <div class="price-row">
+            <span class="local-price">₹1300</span>
+            <span class="our-price">₹1000</span>
+            <span class="discount-badge">-23%</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Dog Vaccination Guide. All rights reserved. | Created by Partha ❤️</p>
+  </footer>
+
+  <!-- Before the closing </body> tag -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      AOS.init({
+        duration: 800, // animation duration in ms
+        once: true // animation happens only once
+      });
+    });
+  </script>
+
+</body>
+
+</html>

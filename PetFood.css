@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Cabin+Sketch:wght@400;700&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fredericka+the+Great&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nerko+One&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Fugaz+One&family=Gafata&family=Lacquer&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Fugaz+One&family=Gafata&family=Lacquer&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Vibes&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Baloo 2', cursive;
+  background: #fff8dc;
+  overflow-x: hidden;
+}
+
+.topBar {
+  font-family: "Aclonica", sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  height: 70px;
+  background: #fff3cd;
+  border-bottom: 4px solid #fdd835;
+  position: relative;
+}
+
+.brandMark {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fbc02d;
+  text-shadow: 1px 1px #333;
+  animation: slideLeft 2s ease-out forwards;
+}
+
+.navLinks {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 200;
+  position: relative;
+}
+
+.navLinks a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background: #fbc02d;
+  transform: scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.navLinks a:hover::after {
+  transform: scaleX(1);
+}
+
+.navDrop {
+  position: relative;
+  display: inline-block;
+}
+
+.dropBtn {
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dropMenu {
+  display: none;
+  position: absolute;
+  background-color: #fff7f0;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dropMenu a {
+  color: #293241;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.2s;
+}
+
+.dropMenu a:hover {
+  background-color: #FFD63A;
+  color: #000000;
+}
+
+.navDrop:hover .dropMenu {
+  display: block;
+}
+
+.navDrop:hover .dropBtn {
+  color: #ee2677;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideCenter {
+  from {
+    transform: translate(-50%, -80%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+.pageNav {
+  display: flex;
+  justify-content: center;
+  padding: 50px 0;
+  background: #fff8e1;
+}
+
+.pageList {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+.pageNum {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  background: #fff;
+  border: 2px solid #fdd835;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pageNum:hover {
+  background-color: #fffde7;
+  border-color: #fbc02d;
+  color: #f57f17;
+  transform: translateY(-2px);
+}
+
+.pageNum.active {
+  background-color: #fdd835;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px #fff176;
+}
+
+.foodBanner {
+  background-image: url('Images/Doggo2.jpg');
+  height: 300px;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foodBanner h2 {
+  color: #fff;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px #e9ca19;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: "Fugaz One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  word-spacing: 1rem;
+}
+
+.prodSec {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 50px 20px;
+  gap: 30px;
+}
+
+.prodCard {
+  background: #fffde7;
+  border-radius: 20px;
+  width: 280px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.prodCard:hover {
+  transform: scale(1.05);
+}
+
+.prodCard img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.prodCard h3 {
+  margin: 15px 0 10px;
+  color: #f9a825;
+  font-size: 1.5rem;
+}
+
+.prodCard p {
+  color: #5d4037;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  font-family: "MuseoModerno", sans-serif;
+  font-optical-sizing: auto;
+}
+
+.prodBtns {
+  display: flex;
+  gap: 10px;
+}
+
+.prodBtns button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #fbc02d;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.prodBtns button:hover {
+  background: #f57f17;
+}
+
+footer {
+  font-family: "Aclonica", sans-serif;
+  background: #ffeb3b;
+  color: #3e2723;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 1rem;
+  margin-top: 40px;
+}

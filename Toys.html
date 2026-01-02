@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PetNirvana Showcase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="Toys.css" />
+  <style>
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .cart-dropdown {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      min-width: 300px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="app">
+    <header class="site-header">
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="./HomePage.html">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropbtn">Pet Food ▼</a>
+            <div class="dropdown-content">
+              <a href="./DogFood.html">Dog Food</a>
+              <a href="./CatFood.html">Cat Food</a>
+              <a href="./FishFood.html">Fish Food</a>
+              <a href="./BirdFood.html">Bird Food</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#" class="dropbtn">Medicines ▼</a>
+            <div class="dropdown-content">
+              <a href="./dgmedi.html">Dog Medicines</a>
+              <a href="./vaccine.html">Dog Vaccines</a>
+              <a href="./ctmedi.html">Cat Medicines</a>
+              <a href="./vaccineCat.html">Cat Vaccines</a>
+            </div>
+          </li>
+          <li><a href="http://localhost/Pet/index.php">Account</a></li>
+          <li class="cart-icon">
+            <a href="Cart.html" style="color: inherit; text-decoration: none;">
+              🛒 <span class="cart-count">{{ cartItemCount }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="pet-section dog-section">
+      <video autoplay muted loop playsinline class="background-video">
+        <source src="./Video/dggo.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-overlay"></div>
+      <main>
+        <h2 class="section-title"> For DOGS 👇</h2>
+        <div class="category">
+
+          <div class="subcategory-title collapsible-toggle" data-type="toys">Toys</div>
+          <div class="carousel collapsible-box collapsed">
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy1.jpg" alt="">
+                  <div class="info">Bouncy Chew Ball safe material toy</div>
+                  <div class="price" data-tooltip="Durable bone toy for strong chewers">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Non-toxic material, 6-inch chewable bone toy. Keeps teeth strong. Lorem ipsum dolor,
+                    sit amet consectetur adipisicing elit. Atque corrupti cum ab quis dolorem laudantium minus similique
+                    rerum repudiandae? Corporis dolores vero, nemo laborum aperiam soluta et eligendi ipsum modi?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(250)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy2.jpg" alt="">
+                  <div class="info">Washable Cotton Rope for Dogs (Pack of 12) </div>
+                  <div class="price" data-tooltip="Great for tug-of-war play">₹499</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Strong cotton rope toy for interactive play and training. Lorem ipsum dolor sit
+                    amet, consectetur adipisicing elit. Quo sunt delectus ab sed maiores at, cumque impedit accusamus
+                    excepturi quod autem numquam quia vitae odio veniam ratione commodi aperiam eligendi?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(251)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy3.jpg" alt="">
+                  <div class="info">Foodie Puppies Dog Rope (Combo of 7) </div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. Lorem ipsum dolor, sit amet
+                    consectetur adipisicing elit. Itaque labore nihil esse numquam adipisci iure ratione maxime expedita
+                    voluptatem voluptas eius, velit inventore facilis commodi. Quibusdam libero blanditiis dolor
+                    tenetur?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(252)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy4.jpg" alt="">
+                  <div class="info">Non-Toxic Soft Latex Squeaky Chew Toy </div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Maiores perferendis ut
+                    cum? Id modi enim aut dolorum sequi quasi aliquam sit sint veritatis minus corrupti ea eligendi
+                    obcaecati, ab et!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(253)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy5.jpg" alt="">
+                  <div class="info">Football Latex Squeaky</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹550</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem, ipsum dolor
+                    sit amet consectetur adipisicing elit. Ullam fugiat enim praesentium, asperiores mollitia vel, quam
+                    necessitatibus nihil minima magnam eveniet quod hic ut repellendus dolores illo tempora aliquam
+                    ipsa?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(254)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy6.jpg" alt="">
+                  <div class="info">Foodie Puppies Latex Squeaky Sound Chew Toy</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(255)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy7.jpg" alt="">
+                  <div class="info">Food outlet chewing bone</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Rem eaque dolorum maiores nihil cum delectus hic cupiditate earum
+                    enim ab facilis tempora reprehenderit expedita assumenda, sit recusandae saepe corrupti sequi?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(256)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy8.jpg" alt="">
+                  <div class="info">Durable Rope Chewing Toys for Dogs, Dog Toy, Pet Toys, Pack of 1</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Pariatur debitis architecto quibusdam nesciunt tenetur ea at,
+                    quaerat numquam hic repellendus sit repudiandae harum consequuntur perferendis dolorem commodi
+                    ducimus aspernatur placeat.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(257)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy9.jpg" alt="">
+                  <div class="info">Foodie Puppies 2in1 Combo of Latex Squeaky Sound Chew Toy</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Iste, consequatur sapiente quas quaerat iure inventore doloribus
+                    illum quibusdam maxime velit. Iure quisquam sint hic, consectetur consequuntur quia quam rerum et?
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(258)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy10.jpg" alt="">
+                  <div class="info">Foodie Puppies 2in1 Combo of Latex Squeaky Sound Chew Toy</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹399</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Architecto sint animi harum! Asperiores aspernatur iusto harum ab
+                    soluta maiores praesentium nam suscipit hic consequuntur nisi fugiat temporibus, repudiandae
+                    nesciunt molestiae!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(259)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/DogToy11.jpg" alt="">
+                  <div class="info">Sage Square Durable, Interactive Dog Squeaky Crocodile Toy with Built-in Squeaker
+                    for Tugging</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹350</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor
+                    sit, amet consectetur adipisicing elit. Recusandae ullam, porro officiis veritatis minima iusto
+                    facere, fugit harum reiciendis vero quidem, id at? Possimus laudantium odit iste labore nesciunt
+                    tempore.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(260)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+
+          <div class="subcategory-title collapsible-toggle" data-type="accessories">Accessories</div>
+          <div class="carousel collapsible-box collapsed">
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DgAcc1.jpg" alt="">
+                  <div class="info">Pets Empire Stainless Steel Dog Bowl, Dog Food Bowl, Dog Feeding Bowl, Medium (Set
+                    of 2 x 700ml)</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹699</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(261)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DgAcc2.jpg" alt="">
+                  <div class="info">Foodie Puppies Professional Animal Nail Cutter Clipper Trimmer Filer - (Nail Clipper
+                    - Large)</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹399</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Illum repudiandae debitis officia consequatur consequuntur atque
+                    adipisci reprehenderit pariatur itaque iste molestiae quaerat, quia ullam non ratione minima aperiam
+                    esse corporis.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(262)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DgAcc3.jpg" alt="">
+                  <div class="info">Folding Dog Poop Scooper, Pet Waste Potty Picker, Large, 24 Inches, Color May Vary
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹599</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor, sit amet
+                    consectetur adipisicing elit. Assumenda, officiis ipsa illum non vero saepe numquam dignissimos
+                    voluptate, eligendi optio nobis similique quos aliquam provident dolorem corrupti rem itaque
+                    ratione?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(263)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DgAcc4.jpg" alt="">
+                  <div class="info">Depets Self Cleaning Slicker Brush, Pet Grooming Shedding Brush for Dogs and Cats
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹349</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem, ipsum dolor sit amet
+                    consectetur adipisicing elit. Sequi ab, aliquid nam iusto natus cumque consequatur explicabo,
+                    magnam, nobis excepturi dolor nisi atque ipsum repellat officia eum hic recusandae nulla!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(264)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DogToy9.jpg" alt="">
+                  <div class="info">Dog Bath Brush | Soft Silicone Bristles Pet Grooming/Bathing & Massage Brushes</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Cupiditate quidem, labore magni consectetur fuga, aliquam facilis
+                    temporibus voluptatum quia, odio natus deserunt laborum assumenda voluptatibus illo qui asperiores
+                    velit repellendus?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(265)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DogToy7.jpg" alt="">
+                  <div class="info">Folding Dog Poop Scooper, Pet Waste Potty Picker, Large, 24 Inches, Color May Vary
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum, dolor sit amet
+                    consectetur adipisicing elit. Explicabo rerum, accusantium quasi sint molestias illum optio eos.
+                    Tempore autem odit non quaerat facilis soluta suscipit vero sequi sint placeat. Iure?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+
+                    <button class="buy-btn" @click="addToCart(266)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="subcategory-title collapsible-toggle" data-type="medicines">Medicines</div>
+
+
+          <div class="carousel collapsible-box collapsed">
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi.jpg" alt="">
+                  <div class="info">Carprofen Tab. | Reduce joint pain</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹799</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Cum, expedita! Cumque qui dolores illo similique ratione aliquam
+                    corporis, sit ipsam sequi, perspiciatis cupiditate beatae eveniet recusandae impedit aliquid commodi
+                    earum.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(267)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi10.jpg" alt="">
+                  <div class="info">Famotidine | Reduce acid reflux
+
+                  </div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹349</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit, amet
+                    consectetur adipisicing elit. Modi obcaecati inventore quis error voluptatibus! Doloribus quia
+                    asperiores illum pariatur aspernatur blanditiis, id accusantium similique aperiam aliquam non
+                    mollitia cupiditate vitae?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(268)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi11.jpg" alt="">
+                  <div class="info">Furosemide Digest+</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹1900</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Itaque, soluta distinctio at adipisci maiores temporibus neque. Nisi
+                    laudantium magni provident laboriosam ratione earum repellat placeat non, iste in dolores quisquam?
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(269)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi12.jpg" alt="">
+                  <div class="info">Prednisone Salmon Oil | Reduce inflammation</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹1249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Fugit, rerum cum reprehenderit nemo quisquam ea odit nulla repudiandae
+                    autem quod corrupti delectus molestiae placeat quaerat quidem pariatur amet neque? Veniam?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(270)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/Toys/dogmedi13.jpg" alt="">
+                  <div class="info">Apoquel 50% Omega</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹599</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor, sit amet
+                    consectetur adipisicing elit. Sed odit alias ducimus modi reprehenderit enim animi aspernatur
+                    consequatur rerum pariatur, quaerat quidem provident excepturi aliquam vel non! At, magni ad!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(271)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi2.jpg" alt="">
+                  <div class="info">Enrofloxacin | Reduce bacteria</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹399</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(272)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi3.jpg" alt="">
+                  <div class="info">Himalaya FurGlow</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹849</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit, amet
+                    consectetur adipisicing elit. Voluptatibus, molestias, vel distinctio sint tempora, accusamus eaque
+                    recusandae id temporibus nisi atque dicta debitis nulla ut cupiditate dolores ea tenetur facere.
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(273)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/DogToy4.jpg" alt="">
+                  <div class="info">Gabapentin Tab.</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Mollitia dolorem similique repellendus illum voluptate ad id
+                    consequatur, sed perferendis autem vitae consequuntur! Inventore cum accusamus voluptatibus ullam
+                    quidem numquam. Natus?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(274)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/dogmedi5.jpg" alt="">
+                  <div class="info">Cephalexin Erina EP</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹349</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Temporibus, corporis sint ipsam earum dolore architecto consectetur
+                    perspiciatis optio blanditiis magnam, at atque debitis rerum veniam vitae facilis quaerat voluptate?
+                    Dignissimos!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(275)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+
+
+    <section class="pet-section cat-section">
+      <video autoplay muted loop playsinline class="background-video">
+        <source src="./Video/06.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-overlay"></div>
+      <main>
+        <h2 class="section-title"> 👇 For CATS </h2>
+        <div class="category">
+          <div class="subcategory-title collapsible-toggle" data-type="toys">Toys</div>
+          <div class="carousel collapsible-box collapsed">
+            <!-- Toy Item 1 -->
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo23.jpg" alt="">
+                  <div class="info">Pets Empire Stainless cat mouse chase</div>
+                  <div class="price" data-tooltip="Durable bone toy for strong chewers">₹199</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Non-toxic material, 6-inch chewable bone toy. Keeps teeth strong Lorem, ipsum dolor
+                    sit amet consectetur adipisicing elit. Unde sit corporis aliquam inventore sint omnis? Dolore
+                    laborum aperiam culpa repellendus dicta totam deleniti expedita minima aliquam magni itaque, quia
+                    sint..</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(276)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo24.jpg" alt="">
+                  <div class="info">D&C PAWS Cat Toy Mice, Cat and Kitten Toy Mouse 3 Pcs Pack</div>
+                  <div class="price" data-tooltip="Great for tug-of-war play">₹449</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Strong cotton rope toy for interactive play and training. Lorem ipsum dolor sit amet
+                    consectetur, adipisicing elit. Commodi tempore quis ullam sequi nobis quam eum est reiciendis, eius
+                    laudantium. Nobis dolores molestias cupiditate qui maxime inventore corporis doloremque debitis.
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(277)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo25.jpg" alt="">
+                  <div class="info">Foodie Puppies Interactive (3 Layers) Tower Track Roller with Colorful Balls for
+                    Cats and Kittens </div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Excepturi tenetur harum delectus neque minus, eligendi
+                    dignissimos sint. Sint impedit repudiandae laboriosam dolores consequatur iure a, unde libero ut
+                    fugiat enim!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(278)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo26.jpg" alt="">
+                  <div class="info">PETS EMPIRE Fun Plush Cat Rats, Car Mattress</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹349</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Earum, praesentium cupiditate quod facilis magnam officia
+                    dignissimos, ab alias ullam quaerat, explicabo adipisci nesciunt quis aut repellendus quae amet
+                    corrupti? Reprehenderit?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(279)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo27.jpg" alt="">
+                  <div class="info">BURAQ 360° Smart Gravity Self Roller Ball Cat Toy - Type-C Charge, RED</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹649</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet, consectetur adipisicing elit. Ipsum incidunt assumenda in impedit autem aliquam facilis
+                    officiis tempore. Saepe enim ea quaerat dolores nemo illo officiis odit vero iusto animi!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(280)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/Exo28.jpg" alt="">
+                  <div class="info">SKY-TOUCH Interactive Smart Cat Ball,Quiet Cat Toys for Indoor Cats Adult Automatic
+                    360° Rotating Kitten Toys</div>
+                  <div class="price" data-tooltip="Fun squeaky bouncy ball">₹649</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Ideal for fetch, squeaky and safe for all ages. 2.5-inch ball. Lorem ipsum dolor sit
+                    amet consectetur adipisicing elit. Corporis quia distinctio eaque, laboriosam odio saepe quo
+                    obcaecati aut dolore aperiam odit officiis, animi placeat excepturi nobis cum! Assumenda, dicta
+                    repellat.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(281)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+          </div>
+
+          <div class="subcategory-title collapsible-toggle" data-type="accessories">Accessories</div>
+          <div class="carousel collapsible-box collapsed">
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 55.jpg" alt="">
+                  <div class="info">Buraq No Pull Cat Harness with Leash, Escape Proof, Ultra-Light Weight, Air Mesh
+                    Fabric</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Harum totam dolore nihil, corporis sunt similique maxime suscipit?
+                    Repellendus ea veritatis sapiente alias reprehenderit sunt dolores, nulla, ratione nemo fuga nam.
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(282)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 61.jpg" alt="">
+                  <div class="info">2 Pcs Cat Collar, Cat Collar with Bell, Cute Pink Flower Cat Belt with Bell Indoor &
+                    Outdoor Use Collar</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹199</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Quos mollitia, voluptate ea suscipit beatae at eum modi nesciunt ullam
+                    nam eos quis ducimus error eius, quisquam, aspernatur possimus cum veritatis!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(283)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 57.jpg" alt="">
+                  <div class="info">Cat Tent House with Mat, Folding Pet Bed for Cats and Puppies Dogs All Season Use
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹649</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Sed fuga dolore nostrum quae laboriosam sunt harum, autem deserunt!
+                    Non, quos. Recusandae voluptatibus provident obcaecati accusamus nisi architecto autem perspiciatis
+                    dolorem?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(284)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 58.jpg" alt="">
+                  <div class="info">2 Pcs Cat Collar, Cat Collar with Bell, Cute Pink Flower Cat Belt with Bell Indoor &
+                    Outdoor Use Collar</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹149</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem, ipsum dolor sit amet
+                    consectetur adipisicing elit. Accusantium ipsa explicabo neque quasi amet animi quaerat illum
+                    provident. Quisquam a, tenetur excepturi explicabo atque exercitationem. Omnis voluptates blanditiis
+                    similique labore.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(285)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 62.jpg" alt="">
+                  <div class="info">Foodie Puppies 2-in-1 Reversible Cat Scratcher Pad with Catnip for Cats & Kittens
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Quibusdam debitis asperiores ex cupiditate ea delectus quaerat
+                    pariatur. Error inventore expedita animi odit quam facilis magnam, ducimus odio tenetur, sed
+                    voluptate!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(286)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/exo 60.jpg" alt="">
+                  <div class="info">Foodie Puppies Pet Hair Remover Massage Tool with Enhanced Five-Finger Design Gentle
+                    Deshedding Brush Gloves for Dogs and Cats</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Vitae laudantium repellendus, quas soluta molestias suscipit alias
+                    fugit officia veniam harum eligendi amet nam dolor culpa perspiciatis est commodi consequuntur!
+                    Dolore.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(287)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+
+
+
+    <section class="pet-section fish-section">
+      <video autoplay muted loop playsinline class="background-video">
+        <source src="./Video/77.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-overlay"></div>
+      <main>
+        <h2 class="section-title">🐠 Fish</h2>
+
+        <div class="category">
+          <div class="subcategory-title collapsible-toggle" data-type="accessories">Accessories</div>
+          <div class="carousel collapsible-box collapsed">
+            <!-- Medicine Item 1 -->
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/100.jpg" alt="">
+                  <div class="info">USB Charging Mini Aquarium Fish Tank with Inbuilt Led Light, Pump and Filter Sponge,
+                    Suitable for Home</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹3399</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Neque, nesciunt, saepe dolor maxime quisquam tenetur ab tempora velit
+                    officiis nam explicabo enim amet voluptates, natus odit quaerat? Aliquam, cupiditate impedit!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(288)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/109.jpg" alt="">
+                  <div class="info">24 litres Aquarium Glass Tank Aquarium Set (9X9X18 Inches)</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹2349</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur, adipisicing elit. Aliquid rem modi minima iusto laborum quisquam ipsa nostrum sapiente,
+                    ullam qui autem distinctio voluptatum nihil soluta, fuga unde magni atque hic?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(289)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/101.jpg" alt="">
+                  <div class="info">Foodie Puppies 24 litres Aquarium Glass Tank Aquarium Set (9X9X18 Inches) </div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹799</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur, adipisicing elit. Totam adipisci aliquam exercitationem, minus odit ipsum autem facere
+                    nobis! Soluta et earum maiores voluptatem autem natus, aspernatur obcaecati dignissimos! Laboriosam,
+                    aut.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(290)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/99.jpg" alt="">
+                  <div class="info">Buraq Aquarium Filter, 4 in 1 High Power Oxygen Filteration System, Low Power
+                    Consumption Submersible</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹499</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit, amet
+                    consectetur adipisicing elit. At fuga deleniti cumque eveniet suscipit omnis atque perspiciatis
+                    nulla, tenetur cum excepturi, ducimus voluptate! Adipisci distinctio, veritatis neque vel veniam
+                    quos!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(291)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/102.jpg" alt="">
+                  <div class="info">RBB Pet Kingdom - Stylish Double Betta Fish Tank – Compact, Transparent, and
+                    Portable Aquarium with Artificial Plant</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹1950</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Quod tempora, porro placeat est sunt earum inventore facilis nobis
+                    quibusdam dolorem ipsam optio exercitationem ex eveniet facere error voluptate totam minima!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(292)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/103.jpg" alt="">
+                  <div class="info">WRGB Multicolor Modes, 360° Flexible Arm Light for Aquarium</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹200</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(293)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/104.jpg" alt="">
+                  <div class="info">Foodie Puppies Polished White Pebbles Glossy Stones - 2Kg (2.5cm - 4cm) </div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹749</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet,
+                    consectetur adipisicing elit. Cumque quibusdam accusamus magnam, possimus voluptates impedit earum
+                    iure, autem ipsum facere ut eos, quaerat repellat. Facilis perspiciatis aliquid unde iusto beatae.
+                  </div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(294)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/105.jpg" alt="">
+                  <div class="info">Buraq Automatic Fish Feeder - Food Dispenser for Fish Tank, Vacation Fish Feeder
+                    Timer, Adjustable Timing 12hr & 24hr</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹449</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet,
+                    consectetur adipisicing elit. Aut repellendus eos odit sint mollitia velit, consequuntur molestias
+                    dolorem obcaecati fugit necessitatibus, totam architecto ea, quis deleniti quasi est ratione
+                    excepturi?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(295)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/106.jpg" alt="">
+                  <div class="info">Buraq Pets Plain Full Body Cat Harness with Leash Set for Walking, Outdoor, Escape
+                    Proof Cat Belt</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹1849</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Sunt, quo doloribus explicabo obcaecati laboriosam exercitationem
+                    harum eos quod laudantium, magnam molestias assumenda reprehenderit excepturi doloremque! Veniam
+                    dolore perferendis id deserunt.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(296)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/107.jpg" alt="">
+                  <div class="info">Round Air Stone Disc Bubble Diffuser | Aquarium Fish Tank Hydroponics </div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹499</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor, sit amet
+                    consectetur adipisicing elit. Veniam, quod provident nihil hic consectetur totam harum culpa
+                    repudiandae aperiam doloribus unde eos dicta facilis, sit vitae sunt doloremque dolore omnis.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(297)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/108.jpg" alt="">
+                  <div class="info">BURAQ Plastic N6 Multicolor Aquarium, 2.5 W High-Brightness Clip-On, WRGB Multicolor
+                    Modes, 360° Flexible Arm</div>
+                  <div class="price" data-tooltip="Multivitamins for dogs">₹749</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Boosts immunity & bone strength. 30 tablets pack. Lorem ipsum dolor sit, amet
+                    consectetur adipisicing elit. Provident optio iure maiores adipisci nihil praesentium at vel. Rerum
+                    similique sed perspiciatis vel dolor, assumenda voluptatem? Alias aut modi numquam nisi!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(298)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+      </main>
+    </section>
+
+
+    <section class="pet-section bird-section">
+      <video autoplay muted loop playsinline class="background-video">
+        <source src="./Video/9+.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-overlay"></div>
+      <main>
+        <h2 class="section-title">🕊️ Bird</h2>
+        <div class="category">
+          <div class="subcategory-title collapsible-toggle" data-type="accessories">Accessories</div>
+          <div class="carousel collapsible-box collapsed">
+
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd0.jpg" alt="">
+                  <div class="info">Bird Bathing Box for Cage Clip On Bird Bathing Bowl with Transparent Roof (14 * 14 *
+                    13CM)</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹299</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor, sit amet
+                    consectetur adipisicing elit. Velit, praesentium. Quasi, voluptas quod. Quis voluptate sint incidunt
+                    qui perferendis officiis, obcaecati voluptates maiores aspernatur dolorem ut? Blanditiis debitis
+                    iure vero?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(299)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd1.jpg" alt="">
+                  <div class="info">Sage Square Cockatiel Bird Box - Premium Habitat for Breeding & Comfortable Nesting
+                    [6 inch]</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹399</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur, adipisicing elit. Adipisci blanditiis tempore vel autem, laborum ea fuga repellat
+                    minima exercitationem consequatur obcaecati debitis hic voluptatem, odio nesciunt iure illum ad?
+                    Illum?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(300)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd2.jpg" alt="">
+                  <div class="info">PETZOO Natural Wooden Swing Perch for Bird Cage & Parrots, Finches, Budgies</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹249</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Perferendis delectus aut deserunt. Vel atque totam commodi! Modi nisi
+                    sed laboriosam facere dolor ipsa maiores laudantium. Aliquam ex ut unde deserunt!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(301)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd3.jpg" alt="">
+                  <div class="info">Bird Parrot Wooden Feeder, Natural Wooden Parrot Bird Perch Stand, Birds Food Dish
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹199</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit amet
+                    consectetur adipisicing elit. Quas voluptas, ab ullam officia consequuntur delectus id et dolor.
+                    Aliquam harum nobis non fuga exercitationem asperiores amet totam quasi maxime ex.</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(302)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd4.jpg" alt="">
+                  <div class="info">Bird Parrot Wooden Feeder, Natural Wooden Parrot Bird Perch Stand, Birds Food Dish
+                  </div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹259</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem, ipsum dolor sit amet
+                    consectetur adipisicing elit. Fugiat nobis numquam perspiciatis, non aspernatur dignissimos
+                    voluptatibus reiciendis necessitatibus alias amet in inventore velit eius debitis reprehenderit
+                    doloremque tempore atque ullam!</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(303)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item-box">
+              <div class="item-inner">
+                <div class="item-front">
+                  <img src="./Images/ToyS/bd5.jpg" alt="">
+                  <div class="info">Jainsons Pet Products Bird Nest with Chewing Toys-Hanging Bird Cage Toys Suitable
+                    for Small Parakeets</div>
+                  <div class="price" data-tooltip="Anti-worm for adult dogs">₹149</div>
+                </div>
+                <div class="item-back">
+                  <div class="desc">Effective against tapeworm and roundworm. 100ml bottle. Lorem ipsum dolor sit, amet
+                    consectetur adipisicing elit. Neque exercitationem quisquam repellat ab aspernatur officiis, velit
+                    fugiat ipsam illo a, rerum beatae? Sint doloremque exercitationem minima dignissimos. Optio,
+                    possimus. Consectetur?</div>
+                  <div class="cart-controls">
+                    <input type="number" min="1" value="1">
+                    <button class="add-btn">Add</button>
+                    <button class="buy-btn" @click="addToCart(304)">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <footer>
+      <ul>
+        <li>© 2025 PetNirvana | Created by Partha ❤️</li>
+      </ul>
+    </footer>
+
+    <script>
+      const {
+        createApp
+      } = Vue;
+
+      const products = {
+        250: {
+          id: 250,
+          name: 'Bouncy Chew Ball, TOY',
+          price: 299
+        },
+        251: {
+          id: 251,
+          name: 'Washable Cotton Rope, TOY',
+          price: 499
+        },
+        252: {
+          id: 252,
+          name: 'Dog Rope (Combo of 7), TOY',
+          price: 299
+        },
+        253: {
+          id: 253,
+          name: 'Soft Latex Squeaky Chew Toy',
+          price: 299
+        },
+        254: {
+          id: 254,
+          name: 'Football Latex Squeaky, TOY',
+          price: 550
+        },
+        255: {
+          id: 255,
+          name: 'Latex Squeaky Sound Chew Toy',
+          price: 249
+        },
+        256: {
+          id: 256,
+          name: 'Chewing bone, TOY',
+          price: 249
+        },
+        257: {
+          id: 257,
+          name: 'Durable Rope Chewing Toys',
+          price: 299
+        },
+        258: {
+          id: 258,
+          name: '2in1 Combo of Sound Chew Toy',
+          price: 299
+        },
+        259: {
+          id: 259,
+          name: 'Latex Squeaky Sound Chew Toy',
+          price: 399
+        },
+        260: {
+          id: 260,
+          name: 'Squeaky Crocodile Toy with Squeaker',
+          price: 350
+        },
+        261: {
+          id: 261,
+          name: 'Dog Feeding Bowl, Medium (2 x 700ml)',
+          price: 699
+        },
+        262: {
+          id: 262,
+          name: 'Professional Animal Nail Cutter',
+          price: 399
+        },
+        263: {
+          id: 263,
+          name: 'Folding Dog Poop Scooper, 24 Inch',
+          price: 599
+        },
+        264: {
+          id: 264,
+          name: 'Pet Grooming Shedding Brush',
+          price: 349
+        },
+        265: {
+          id: 265,
+          name: 'Pet Grooming/Bathing & Massage Brushes',
+          price: 249
+        },
+        266: {
+          id: 266,
+          name: 'Pet Waste Potty Picker',
+          price: 299
+        },
+        267: {
+          id: 267,
+          name: 'Carprofen Tab., MEDI',
+          price: 799
+        },
+        268: {
+          id: 268,
+          name: 'Famotidine, MEDI',
+          price: 349
+        },
+        269: {
+          id: 269,
+          name: 'Furosemide Digest+, MEDI',
+          price: 1900
+        },
+        270: {
+          id: 270,
+          name: 'Prednisone Salmon Oil, MEDI',
+          price: 1249
+        },
+        271: {
+          id: 271,
+          name: 'Apoquel 50% Omega, MEDI',
+          price: 599
+        },
+        272: {
+          id: 272,
+          name: 'Enrofloxacin, MEDI',
+          price: 399
+        },
+        273: {
+          id: 273,
+          name: 'Himalaya FurGlow, MEDI',
+          price: 849
+        },
+        274: {
+          id: 274,
+          name: 'Gabapentin Tab., MEDI',
+          price: 249
+        },
+        275: {
+          id: 275,
+          name: 'Cephalexin Erina EP, MEDI',
+          price: 349
+        },
+        276: {
+          id: 276,
+          name: '6-inch Cat Mouse Chase, TOY',
+          price: 199
+        },
+        277: {
+          id: 277,
+          name: 'D&C PAWS Cat Toy',
+          price: 799
+        },
+        278: {
+          id: 278,
+          name: 'Tower Track Roller with Balls, TOY',
+          price: 249
+        },
+        279: {
+          id: 279,
+          name: 'Fun Plush Cat Rats, Car Mattress, TOY',
+          price: 349
+        },
+        280: {
+          id: 280,
+          name: 'BURAQ 360° Smart Self Roller Ball, TOY',
+          price: 649
+        },
+        281: {
+          id: 281,
+          name: 'SKY-TOUCH Interactive Smart Cat Ball, TOY',
+          price: 649
+        },
+        282: {
+          id: 282,
+          name: 'Buraq No Pull Cat Harness',
+          price: 299
+        },
+        283: {
+          id: 283,
+          name: '2 Pcs Cat Collar',
+          price: 199
+        },
+        284: {
+          id: 284,
+          name: 'Cat Tent House with Mat',
+          price: 649
+        },
+        285: {
+          id: 285,
+          name: 'Cute Pink Flower Cat Belt',
+          price: 149
+        },
+        286: {
+          id: 286,
+          name: '2-in-1 Reversible Cat Scratcher Pad',
+          price: 249
+        },
+        287: {
+          id: 287,
+          name: ' Pet Hair Remover Massage Tool',
+          price: 299
+        },
+        288: {
+          id: 288,
+          name: 'USB Charging Mini Aquarium Fish Tank',
+          price: 3399
+        },
+        289: {
+          id: 289,
+          name: '24 litres Aquarium Glass Tank Aquarium Set (9X9X18 Inches)',
+          price: 2349
+        },
+        290: {
+          id: 290,
+          name: '24 litres Aquarium Glass',
+          price: 799
+        },
+        291: {
+          id: 291,
+          name: 'Buraq Aquarium Filter, 4 in 1 High Power',
+          price: 499
+        },
+        292: {
+          id: 292,
+          name: 'Kingdom - Stylish Double Betta Fish Tank',
+          price: 1950
+        },
+        293: {
+          id: 293,
+          name: ' 360° Flexible Arm Light for Aquarium',
+          price: 200
+        },
+        294: {
+          id: 294,
+          name: 'Polished White Pebbles Glossy Stones-2Kg (2.5cm - 4cm)',
+          price: 749
+        },
+        295: {
+          id: 295,
+          name: 'Automatic Fish Feeder',
+          price: 449
+        },
+        296: {
+          id: 296,
+          name: 'Buraq Pets Plain, Aquarium',
+          price: 1849
+        },
+        297: {
+          id: 297,
+          name: ' Aquarium Fish Tank Hydroponics',
+          price: 499
+        },
+        298: {
+          id: 298,
+          name: 'N6 Multicolor Aquarium',
+          price: 749
+        },
+        299: {
+          id: 299,
+          name: ' Bird Bathing Box for Cage',
+          price: 299
+        },
+        300: {
+          id: 300,
+          name: 'Sage Square Cockatiel Bird Box',
+          price: 399
+        },
+        301: {
+          id: 301,
+          name: 'PETZOO Natural Wooden Swing Perch',
+          price: 249
+        },
+        302: {
+          id: 302,
+          name: 'Bird Parrot Wooden Feeder',
+          price: 199
+        },
+        303: {
+          id: 303,
+          name: 'Natural Wooden Parrot Bird Perch Stand',
+          price: 259
+        },
+        304: {
+          id: 304,
+          name: 'Jainsons Pet Products Bird Nest',
+          price: 149
+        }
+
+      };
+
+      createApp({
+        data() {
+          return {
+            cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+            showCart: false
+          }
+        },
+        watch: {
+          cartItems: {
+            handler(newVal) {
+              localStorage.setItem('petnirvana-cart', JSON.stringify(newVal));
+            },
+            deep: true
+          }
+        },
+        computed: {
+          cartItemCount() {
+            return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+          },
+          cartTotal() {
+            return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          }
+        },
+        methods: {
+          addToCart(productId) {
+            const existing = this.cartItems.find(item => item.id === productId);
+            if (existing) {
+              existing.quantity++;
+            } else {
+              // Use Vue.set for reactivity
+              this.cartItems.push({
+                ...products[productId],
+                quantity: 1
+              });
+            }
+          },
+          removeItem(item) {
+            this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+          },
+          toggleCart() {
+            this.showCart = !this.showCart;
+          }
+        }
+      }).mount('#app');
+
+
+      document.querySelectorAll('.carousel').forEach(carousel => {
+        let scrollAmount = 0;
+        setInterval(() => {
+          carousel.scrollBy({
+            left: 300,
+            behavior: 'smooth'
+          });
+          scrollAmount += 300;
+          if (scrollAmount > carousel.scrollWidth - carousel.clientWidth) {
+            carousel.scrollTo({
+              left: 0,
+              behavior: 'smooth'
+            });
+            scrollAmount = 0;
+          }
+        }, 4000);
+      });
+
+      document.querySelectorAll('.section-title').forEach(title => {
+        title.addEventListener('click', () => {
+          const next = title.nextElementSibling;
+          if (next.classList.contains('collapsed')) {
+            next.classList.remove('collapsed');
+          } else {
+            next.classList.add('collapsed');
+          }
+        });
+      });
+
+      document.querySelectorAll('.collapsible-toggle').forEach(title => {
+        title.addEventListener('click', () => {
+          const next = title.nextElementSibling;
+          next.classList.toggle('collapsed');
+        });
+      });
+
+
+      document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
+        const track = wrapper.querySelector('.carousel-track');
+        const leftArrow = wrapper.querySelector('.arrow.left');
+        const rightArrow = wrapper.querySelector('.arrow.right');
+
+        leftArrow.addEventListener('click', () => {
+          track.scrollBy({
+            left: -300,
+            behavior: 'smooth'
+          });
+        });
+
+        rightArrow.addEventListener('click', () => {
+          track.scrollBy({
+            left: 300,
+            behavior: 'smooth'
+          });
+        });
+      });
+    </script>
+</body>
+
+</html>

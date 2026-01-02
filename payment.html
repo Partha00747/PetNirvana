@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Payment</title>
+  <link rel="stylesheet" href="payment.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+  <video id="background-video" autoplay muted loop>
+    <source src="./Video/vd14.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div id="app">
+    <!-- Header Section -->
+    <header class="main-header">
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <a href="./HomePage.html">Home</a>
+        <a href="./Cart.html">Cart</a>
+        <a href="./ContactUS.html">Contact US</a>
+        <a href="http://localhost/Pet/index.php">Account</a>
+      </nav>
+    </header>
+
+    <!-- Checkout Progress -->
+    <div class="checkout-progress">
+      <span class="step">Cart</span>
+      <span class="divider">›</span>
+      <span class="step">Shipping</span>
+      <span class="divider">›</span>
+      <span class="step active">Payment</span>
+    </div>
+
+    <!-- Payment Options Section -->
+    <main class="payment-container">
+      <h1>Payment Options</h1>
+
+      <!-- Payment Method Selection -->
+      <div class="payment-methods">
+        <div class="payment-option">
+          <input type="radio" id="cod" name="payment-method" value="Cash on Delivery" v-model="selectedPayment" />
+          <label for="cod">Cash on Delivery</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="net-banking" name="payment-method" value="Net Banking" v-model="selectedPayment" />
+          <label for="net-banking">Net Banking</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="debit-card" name="payment-method" value="Debit Card" v-model="selectedPayment" />
+          <label for="debit-card">Debit/Credit Card</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="qr-code" name="payment-method" value="QR Code" v-model="selectedPayment" />
+          <label for="qr-code">QR Code</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="phonepay" name="payment-method" value="PhonePay" v-model="selectedPayment" />
+          <label for="phonepay">PhonePay</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="googlepay" name="payment-method" value="Google Pay" v-model="selectedPayment" />
+          <label for="googlepay">Google Pay</label>
+        </div>
+
+        <div class="payment-option">
+          <input type="radio" id="razorpay" name="payment-method" value="Razorpay" v-model="selectedPayment" />
+          <label for="razorpay">Razorpay</label>
+        </div>
+      </div>
+
+      <!-- Payment Summary -->
+      <div class="payment-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>₹{{ cartTotal.toFixed(2) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxes (7%):</span>
+          <span>₹{{ gst }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Fee:</span>
+          <span>₹120</span>
+        </div>
+        <div class="summary-row total">
+          <span><strong>Total to Pay:</strong></span>
+          <span><strong>₹{{ totalToPay }}</strong></span>
+        </div>
+      </div>
+
+      <!-- Confirm Payment Button -->
+      <button class="confirm-payment-btn" @click="handlePayment">Confirm Payment</button>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>© 2025 PetNirvana. All rights reserved. 🐾</footer>
+  </div>
+
+  <script src="payment.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Premium Pet Supplies</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="HomePage.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      margin-left: 20px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .cart-dropdown {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      min-width: 300px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <div class="brandMark">🐾 PetNirvana</div>
+      <nav>
+
+        <div class="shopDrop">
+          <button class="dropBtn">Shop ▼</button>
+          <div class="dropMenu">
+            <div class="subDrop">
+              <a href="#">Pet Food ▶</a>
+              <div class="subMenuCont">
+                <a href="./DogFood.html">Dog Food</a>
+                <a href="./CatFood.html">Cat Food</a>
+                <a href="./FishFood.html">Fish Food</a>
+                <a href="./BirdFood.html">Bird Food</a>
+              </div>
+            </div>
+            <a href="./Toys.html">Toys</a>
+            <a href="./PetSale.html">Pet Sale</a>
+          </div>
+        </div>
+
+        <div class="shopDrop">
+          <button class="dropBtn">Healthcare ▼</button>
+          <div class="dropMenu">
+            <div class="subDrop">
+              <a href="#">Vaccines ▶</a>
+              <div class="subMenuCont">
+                <a href="./vaccine.html">Dog Vaccine</a>
+                <a href="./vaccineCat.html">Cat Vaccine</a>
+              </div>
+            </div>
+            <div class="subDrop">
+              <a href="#">Medicines ▶</a>
+              <div class="subMenuCont">
+                <a href="./dgmedi.html">Dog Medicines</a>
+                <a href="./ctmedi.html">Cat Medicines</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shopDrop">
+          <button class="dropBtn">Services ▼</button>
+          <div class="dropMenu">
+            <a href="./Grooming.html">Groom</a>
+            <a href="./FifthPage.html">Vet Support</a>
+            <a href="./Adopt.html">Adopt</a>
+            <a href="./Exotic.html">Exotic Animals</a>
+          </div>
+        </div>
+        <a href="./WhyUs.html">About Us</a>
+        <a href="http://localhost/Pet/index.php">Account</a>
+
+      </nav>
+    </header>
+
+    <main>
+      <section class="heroSection">
+        <div class="mainContent">
+          <span>Up To 50% Off</span>
+          <h1>We care about<br>Your pet!</h1>
+          <a href="../Pet/Toys.html" class="actBtn">Get Started</a>
+        </div>
+      </section>
+      <section class="shopCat">
+        <h2 class="secTitle"><i class="fa-solid fa-paw"></i> Shop by Category <i class="fa-solid fa-paw"></i></h2>
+        <div class="inWrap">
+          <div class="prodBox">
+            <img src="./Images/c1.webp" alt="category">
+            <h3> Food for Dogs</h3>
+            <a href="./DogFood.html" class="actBtn">Shop Now</a>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/c2.webp" alt="category">
+            <h3>Food for Cats</h3>
+            <a href="./CatFood.html" class="actBtn">Shop Now</a>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/c3.webp" alt="category">
+            <h3>Food for Rabits</h3>
+            <a href="./FishFood.html" class="actBtn">Shop Now</a>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/c4.webp" alt="category">
+            <h3>Food for Birds</h3>
+            <a href="./BirdFood.html" class="actBtn">Shop Now</a>
+          </div>
+        </div>
+      </section>
+      <section class="featSec">
+        <h2 class="secTitle"><i class="fa-solid fa-paw"></i> shop by features <i class="fa-solid fa-paw"></i></h2>
+        <div class="featSL">
+
+          <div class="featCont" id="featuresContainer">
+            <div class="featBox">
+              <img src="./Images/Featured/11.jpg" alt="Cozy Bed">
+              <h3>Cozy Pet Bed</h3>
+              <p>Washable, warm beds for all pet sizes.</p>
+              <div class="featActions">
+                <a href="#" class="actBtn">Add to Cart</a>
+                <a href="#" class="actBtn saveBtn"><i class="fa-regular fa-heart"></i></a>
+              </div>
+            </div>
+            <div class="featBox">
+              <img src="./Images/Featured/22.jpg" alt="Chew Toys">
+              <h3>Chew Toys</h3>
+              <p>Fun and durable toys to chew and play.</p>
+              <div class="featActions">
+                <a href="#" class="actBtn">Add to Cart</a>
+                <a href="#" class="actBtn saveBtn"><i class="fa-regular fa-heart"></i></a>
+              </div>
+            </div>
+            <div class="featBox">
+              <img src="./Images/Featured/55.jpg" alt="Grooming Kit">
+              <h3>Leash Set</h3>
+              <p>Stylish and strong leash + collar combo.</p>
+              <div class="featActions">
+                <a href="#" class="actBtn">Add to Cart</a>
+                <a href="#" class="actBtn saveBtn"><i class="fa-regular fa-heart"></i></a>
+              </div>
+            </div>
+            <div class="featBox">
+              <img src="./Images/Featured/44.jpg" alt="Pet Carrier">
+              <h3>Pet Carrier</h3>
+              <p>Comfortable and safe for travel adventures.</p>
+              <div class="featActions">
+                <a href="#" class="actBtn">Add to Cart</a>
+                <a href="#" class="actBtn saveBtn"><i class="fa-regular fa-heart"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="brandRow">
+        <div class="brandSlide">
+          <img src="./Images/Logo/Logoo.png" />
+          <img src="./Images/Logo/Logoo14.png" />
+          <img src="./Images/Logo/Logoo2.png" />
+          <img src="./Images/Logo/Logoo3.png" />
+          <img src="./Images/Logo/Logoo4.png" />
+          <img src="./Images/Logo/Logoo5.png" />
+          <img src="./Images/Logo/Logoo6.png" />
+          <img src="./Images/Logo/Logoo7.png" />
+          <img src="./Images/Logo/Logoo8.png" />
+          <img src="./Images/Logo/Logoo9.png" />
+          <img src="./Images/Logo/Logoo10.png" />
+          <img src="./Images/Logo/Logoo11.png" />
+          <img src="./Images/Logo/Logoo12.png" />
+          <img src="./Images/Logo/Logoo13.png" />
+        </div>
+      </div>
+
+      <section class="featShowcase">
+        <h2 class="secTitle"><i class="fa-solid fa-paw"></i> shop by featured <i class="fa-solid fa-paw"></i></h2>
+        <div class="featShowCont">
+
+          <div class="inWrap" id="feature-slider">
+            <div class="prodBox">
+              <div class="priceTag">₹799</div>
+              <img src="./Images/p1.webp" alt="">
+              <div class="mainContent">
+                <div class="rating">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <h3>Tasty Pet Food</h3>
+                <p>Lorem ipsum dolor sit.</p>
+                <a href="#" class="actBtn">Add to Cart</a>
+              </div>
+            </div>
+            <div class="prodBox">
+              <div class="priceTag">₹299</div><img src="./Images/p2.webp" alt="">
+              <div class="mainContent">
+                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <h3>Cat Food</h3>
+                <p>Premium quality food for cats.</p><a href="#" class="actBtn">Add to Cart</a>
+              </div>
+            </div>
+            <div class="prodBox">
+              <div class="priceTag">₹499</div><img src="./Images/p3.webp" alt="">
+              <div class="mainContent">
+                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <h3>Cat Food Jar</h3>
+                <p>Healthy seeds for happy birds.</p><a href="#" class="actBtn">Add to Cart</a>
+              </div>
+            </div>
+            <div class="prodBox">
+              <div class="priceTag">₹999</div><img src="./Images/p4.webp" alt="">
+              <div class="mainContent">
+                <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <h3>Dog Food</h3>
+                <p>Perfect munchies for your bunny.</p><a href="#" class="actBtn">Add to Cart</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hotDeal">
+        <div class="mainContent">
+          <span>Up to 70% off</span>
+          <h3>Tasty and Healthy Pets Food</h3>
+          <a href="./Toys.html" class="actBtn">See The Deal Now</a>
+        </div>
+      </section>
+
+      <section class="prodSec">
+        <h2 class="secTitle"><i class="fa-solid fa-paw"></i> Our Top - Selling products <i class="fa-solid fa-paw"></i>
+        </h2>
+        <div class="inWrap">
+          <div class="prodBox">
+            <img src="./Images/p1.webp" alt="">
+            <div class="mainContent">
+              <div class="ratings">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h5>Healthy<br> Dog Food</h5>
+              <p class="priceTag"> ₹799 <span>₹999</span></p>
+              <a href="#" class="actBtn">Add to cart</a>
+            </div>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/p2.webp" alt="">
+            <div class="mainContent">
+              <div class="ratings">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h5>Healthy<br> Cat Food</h5>
+              <p class="priceTag"> ₹399 <span>₹799</span></p>
+              <a href="#" class="actBtn">Add to cart</a>
+            </div>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/p3.webp" alt="">
+            <div class="mainContent">
+              <div class="ratings">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h5>Healthy<br> Cat Food Jar</h5>
+              <p class="priceTag"> ₹499 <span>₹899</span></p>
+              <a href="#" class="actBtn">Add to cart</a>
+            </div>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/p4.webp" alt="">
+            <div class="mainContent">
+              <div class="ratings">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h5>Healthy <br>Dog Food Jar</h5>
+              <p class="priceTag"> ₹899 <span>₹1299</span></p>
+              <a href="#" class="actBtn">Add to cart</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="offerSec">
+        <h2 class="secTitle"><i class="fa-solid fa-paw"></i> our latest offers <i class="fa-solid fa-paw"></i></h2>
+        <div class="inWrap">
+          <div class="prodBox">
+            <img src="./Images/offer-img1.webp" alt="">
+            <div class="mainContent">
+              <span>Best Offer</span>
+              <h6>Up to 40% off</h6>
+              <a href="./Toys.html" class="actBtn">See Offer</a>
+            </div>
+          </div>
+          <div class="prodBox">
+            <img src="./Images/offer-img2.webp" alt="">
+            <div class="mainContent">
+              <span>Only for Today</span>
+              <h6>Up to 60% off</h6>
+              <a href="./Toys.html" class="actBtn">See Offer</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="mainContent">
+          <div class="top">
+            <div class="brandDetails">
+              <span class="brandTitle">🐾 PetNirvana</span>
+            </div>
+            <div class="socialLinks">
+              <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://x.com/i/flow/login"><i class="fab fa-twitter"></i></a>
+              <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="linkWrap">
+            <ul class="prodBox">
+              <li class="linkTitle">Navigation</li>
+              <li><a href="./PetSale.html">Pet Sale</a></li>
+              <li><a href="./Adopt.html">Adopt a Pet</a></li>
+              <li><a href="./Exotic.html">Exotic Pets</a></li>
+              <li><a href="http://localhost/Pet/index.php">Login / Sign Up</a></li>
+            </ul>
+            <ul class="prodBox">
+              <li class="linkTitle">Shop Categories</li>
+              <li><a href="./NavigateFoods.html">Browse Pet Foods</a></li>
+              <li><a href="./dgmedi.html">Medicines</a></li>
+              <li><a href="./vaccine.html">Vaccines</a></li>
+            </ul>
+            <ul class="prodBox">
+              <li class="linkTitle">Pet Services</li>
+              <li><a href="./FifthPage.html">Vet Doctor Booking</a></li>
+              <li><a href="./Emergency.html">Emergency Services</a></li>
+              <li><a href="./Grooming.html">Grooming Services</a></li>
+              <li><a href="./Toys.html">Toys, Accessories & Medicines</a></li>
+            </ul>
+            <ul class="prodBox">
+              <li class="linkTitle">About Us</li>
+              <li><a href="./ContactUS.html">Contact Us</a></li>
+              <li><a href="./WhyUs.html">Why Choose Us</a></li>
+              <li><a href="./WhyUs.html">FAQs</a></li>
+            </ul>
+            <ul class="prodBox inputWrap">
+              <form action="subscribers.php" method="post" style="width:100%;">
+                <li class="linkTitle">Subscribe</li>
+                <li><input type="email" name="email" placeholder="Enter your email" required></li>
+                <li><input type="submit" value="Subscribe"></li>
+              </form>
+            </ul>
+          </div>
+        </div>
+        <div class="footDetails">
+          <div class="footText">
+            <span class="copyright">Copyright © 2025 PetNirvana </span>
+            <span class="policyTerms">
+              <p>Created by</p>
+              <h4>Partha Chakraborty</h4>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

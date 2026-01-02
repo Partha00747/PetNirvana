@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pet Adoption Marketplace</title>
+  <link rel="stylesheet" href="PetSale.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h2>🐾PetNirvana</h2>
+      <nav>
+        <a href="./HomePage.html">Home</a>
+        <a href="./NavigateFoods.html">Pet Food</a>
+        <a href="./Toys.html">Accessories</a>
+        <a href="./FifthPage.html">Vet Service</a>
+        <a href="http://localhost/Pet/index.php">Account</a>
+        <!-- Cart Link -->
+        <a href="cart.html" class="cart-link" style="position: relative;">
+          🛒 <span class="cart-count">{{ cartItemCount }}</span>
+        </a>
+
+      </nav>
+    </header>
+
+    <section class="exotic-section">
+      <div class="exotic-overlay">
+        <div class="exotic-content">
+          <h2>✨ Exotic Pets Deal Zone ✨</h2>
+          <p>Discover rare & exclusive pets at unmatched prices!</p>
+          <button class="exotic-btn" onclick="openPopup()">View Offer</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="offerModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <h3>🔥 Exclusive Exotic Deal!</h3>
+        <p>Use code below and grab your pet before time runs out:</p>
+        <div class="code-box">EXOTIC25</div>
+        <div class="modal-buttons">
+          <a href="./exotic.html" class="modal-btn">Explore</a>
+          <a href="./exotic.html" class="modal-btn">Grab the Deal</a>
+        </div>
+      </div>
+    </div>
+
+
+
+    <section class="section cats">
+      <video autoplay loop muted class="background-video">
+        <source src="./Video/Catvd1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <h2 class="section-title slide-in">🐱 Cats 🐱</h2>
+      <div class="scroll-wrapper">
+        <button class="scroll-arrow left" onclick="scrollLeft(this)">&#10094;</button>
+        <div class="scroll-container">
+          <div class="animal-card">
+            <img src="./Images/Kitty01.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Ragdoll</h3>
+
+              <div class="price-banner"><span>₹20,000</span> ₹17,999</div>
+
+              <p>Ragdolls kittens certainly aren't the cheapest breed of cat to buy. These Species can be found in
+                United States.</p>
+
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(36)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty05.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Maine Coon</h3>
+              <div class="price-banner"><span>₹38,000</span> ₹34,999</div>
+              <p>The Maine Coon is known in the cat fancy as a "gentle giant". These Species can be found in United
+                States.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(37)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty03.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>British Shorthair</h3>
+              <div class="price-banner"><span>₹32,000</span> ₹29,999</div>
+              <p>The British Shorthair or the “Brit,” as it is sometimes affectionately called - is an easygoing,
+                intelligent, friendly breed.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(38)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty04.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Persian</h3>
+              <div class="price-banner"><span>₹55,000</span> ₹44,999</div>
+              <p>Persians have an extremely thick, soft undercoat, with a longer outer layer made up of more coarse
+                guard hairs.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(39)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty02.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Exotic Shorthair</h3>
+              <div class="price-banner"><span>₹18,000</span> ₹14,999</div>
+              <p>The Exotic Shorthair is a man-made breed resulting from the cross of Persians with American Shorthairs.
+              </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(40)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty06.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>American Shorthair</h3>
+              <div class="price-banner"><span>₹28,000</span> ₹19,999</div>
+              <p>The American Shorthair is known for its longevity, robust health, calm disposition, good looks,
+                friendliness and gentleness.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(41)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty07.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Sphynx</h3>
+              <div class="price-banner"><span>₹35,000</span> ₹22,999</div>
+              <p>The hairless Sphynx is muscular with broad ears and a wide-eyed. The Sphynx is one of the most rare of
+                all domestic feline breeds.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(42)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty08.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Oriental</h3>
+              <div class="price-banner"><span>₹36,000</span> ₹30,999</div>
+              <p>The Oriental is a svelte cat with long tapering lines, very lithe but muscular.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(43)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty09.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Bengal</h3>
+              <div class="price-banner"><span>₹14,000</span> ₹8,999</div>
+              <p>Beautiful, exotic and playful animal house cat, with the coloring and markings of a wild leopard.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(44)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/Kitty11.jpg" alt="Cat 1" />
+            <div class="content">
+              <h3>Scottish Fold</h3>
+              <div class="price-banner"><span>₹44,000</span> ₹33,999</div>
+              <p>Scottish folds because they generally have folded ears. Not every kitten has, so have this trait are
+                the ones in high demand.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(45)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-arrow right" onclick="scrollRight(this)">&#10095;</button>
+      </div>
+    </section>
+
+
+    <section class="section dogs">
+      <video autoplay loop muted class="background-video">
+        <source src="./Video/dggo23.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <h2 class="section-title slide-in">🐶 Dogs 🐶</h2>
+
+      <div class="scroll-wrapper">
+        <button class="scroll-arrow left" onclick="scrollLeft(this)">&#10094;</button>
+
+        <div class="scroll-container">
+          <div class="animal-card">
+            <img src="./Images//dggo36.jpg" alt=" Siberian Husky" />
+            <div class="content">
+              <h3> Siberian Husky</h3>
+              <div class="price-banner"><span>₹82,000</span> ₹65,999</div>
+              <p>Most people know what a Siberian Husky is if only due to their unique, wolf-like appearance. They have
+                a thick double coat and distinctive markings.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(46)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/dfg.jpg">
+            <div class="content">
+              <h3>Beagle</h3>
+              <div class="price-banner"><span>₹32,000</span> ₹21,499</div>
+              <p>Not only is the Beagle an excellent hunting dog and loyal companion, it is also happy-go-lucky, funny,
+                and'thanks to its pleading expression'cute.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(47)">Add to Cart</button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/dggo34.jpg">
+            <div class="content">
+              <h3>Great Dane </h3>
+              <div class="price-banner"><span>₹56,000</span> ₹49,999</div>
+              <p>Great Dane puppies are relatively active but do not require a considerable amount of exercise.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(48)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="animal-card">
+            <img src="./Images/dggo35.jpg" />
+            <div class="content">
+              <h3>Cane Corso</h3>
+              <div class="price-banner"><span>₹1,12,000</span> ₹97,199</div>
+              <p>Cane Corso owners always feel safe with their gentle giant by their side! This fiercely loyal dog is a
+                natural protector and will always keep a watchful eye over their family. </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(49)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="animal-card">
+            <img src="./Images/dggo44.jpg" />
+            <div class="content">
+              <h3>German Shorthaired Pointer</h3>
+              <div class="price-banner"><span>₹58,000</span> ₹45,499</div>
+              <p>Doberman pinschers are one of the bigger dogs on this list with a misunderstood reputation of being
+                aggressive. </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(50)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="animal-card">
+            <img src="./Images/dggo43.jpg">
+            <div class="content">
+              <h3>Rottweiler</h3>
+              <div class="price-banner"><span>₹66,000</span> ₹61,999</div>
+              <p>Rottweilers are in the working group of dog breeds, meaning that they thrive when they have an activity
+                or “job.”</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(51)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/dggo42.jpg">
+            <div class="content">
+              <h3>Miniature Schnauzer</h3>
+              <div class="price-banner"><span>₹52,000</span> ₹35,499</div>
+              <p>Miniature schnauzers are another terrier on this list, and are a high-energy, obedient and outgoing
+                companion. </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(52)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/dggo41.jpg">
+            <div class="content">
+              <h3>German Shepherd</h3>
+              <div class="price-banner"><span>₹42,000</span> ₹35,499</div>
+              <p>German shepherds don’t just make great police and search and rescue dogs—they also make for loving
+                house pets.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(53)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/dggo40.jpg">
+            <div class="content">
+              <h3>Labrador Retrievers</h3>
+              <div class="price-banner"><span>₹22,000</span> ₹15,499</div>
+              <p>The Labrador Retriever is one of the most beloved dog breeds in the world, and also one of the most
+                popular in numbers. It's also known as "Labrador" or simply "Lab". </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(54)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/dggo45.jpg">
+            <div class="content">
+              <h3>Boxer</h3>
+              <div class="price-banner"><span>₹82,000</span> ₹68,499</div>
+              <p>Boxers are another breed that’s known for being protective of their owners. They’re a muscular dog that
+                requires training and plenty of opportunities to exercise.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(55)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/dgggo2.jpg">
+            <div class="content">
+              <h3>Golden Retriever</h3>
+              <div class="price-banner"><span>₹38,000</span> ₹30,999</div>
+              <p> originating from Scotland. Known for their kind eyes, loyalty, and enthusiasm for life, the golden
+                retriever is one of the most popular dog breeds in the United States.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(56)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="animal-card">
+            <img src="./Images/dggo37.jpg" />
+            <div class="content">
+              <h3>Cavalier King Charles Spaniel</h3>
+              <div class="price-banner"><span>₹42,000</span> ₹35,499</div>
+              <p>Cavalier King Charles spaniels are not as regal and standoffish as their name may suggest. Stelow
+                describes them as “super sweet, gentle, happy, fun-loving and funny.”</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(57)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-arrow right" onclick="scrollRight(this)">&#10095;</button>
+      </div>
+    </section>
+
+
+
+
+    <section class="section birds">
+      <video autoplay loop muted class="background-video">
+        <source src="./Video/BdBg.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <h2 class="section-title slide-in">🕊️ Birds 🕊️</h2>
+
+      <div class="scroll-wrapper">
+        <button class="scroll-arrow left" onclick="scrollLeft(this)">&#10094;</button>
+
+        <div class="scroll-container">
+          <div class="animal-card">
+            <img src="./Images/Bd60.jpg" alt="white-capped Pionus" />
+            <div class="content">
+              <h3>White-Capped Pionus</h3>
+              <div class="price-banner"><span>₹25,000</span> ₹21,999</div>
+              <p>Don’t overlook the white-capped Pionus parrot as an companion. They can certainly be an outgoing and
+                social family pet.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(58)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/Bd55.jpg" alt="Intelligent African Grey Parrot" />
+            <div class="content">
+              <h3> African Grey Parrot</h3>
+              <div class="price-banner"><span>₹45,000</span> ₹33,999</div>
+              <p>While lovebirds captivate with their lively interactions, the African Grey Parrot distinguishes itself
+                through its exceptional intelligence. </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(59)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/Bd56.jpg" alt="Macaw Parrot" />
+            <div class="content">
+              <h3>Budgie</h3>
+              <div class="price-banner"><span>₹800</span> ₹599</div>
+              <p>The Budgie or Budgerigar is a small, vibrant parrot cherished for its playful nature and ease of care.
+
+                Originating from Australia.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(60)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/Bd57.jpg" alt="Cockatiel" />
+            <div class="content">
+              <h3>Cockatiel</h3>
+              <div class="price-banner"><span>₹1,800</span> ₹1,299</div>
+              <p>The Cockatiel is a small, crest-feathered parrot famous for its charming disposition and wide variety
+                of colors.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(61)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/Bd58.jpg" alt="Conures" />
+            <div class="content">
+              <h3>Conures</h3>
+              <div class="price-banner"><span>₹22,000</span> ₹14,999</div>
+              <p>Colorful, intelligent, and social, they are gregarious, outgoing, and simply want to be around and on
+                humans all the time. </p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(62)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="animal-card">
+            <img src="./Images/Bd59.jpg" alt="Macaw " />
+            <div class="content">
+              <h3>Macaw Parrot</h3>
+              <div class="price-banner"><span>₹90,000</span> ₹69,999</div>
+              <p>CMacaws are high-maintenance pet birds that need strict boundaries to prevent them from becoming
+                aggressive and dominant.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(63)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="scroll-arrow right" onclick="scrollRight(this)">&#10095;</button>
+      </div>
+    </section>
+
+
+
+    <section class="section fish">
+      <video autoplay loop muted class="background-video">
+        <source src="./Video/fshbg.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <h2 class="section-title slide-in">🐠 Fishes 🐠</h2>
+
+      <div class="scroll-wrapper">
+        <button class="scroll-arrow left" onclick="scrollLeft(this)">&#10094;</button>
+
+        <div class="scroll-container">
+          <div class="animal-card">
+            <img src="./Images/fsh1.jpg" alt="Blood parrot" />
+            <div class="content">
+              <h3>Blood parrot</h3>
+              <div class="price-banner"><span>₹1,200</span> ₹999</div>
+              <p>The blood parrot cichlid is often absent from official fish catalogs, and its Latin name (Cichlasoma
+                sp.) is indirect, offering little information about its true origin.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(64)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/fsh2.jpg" alt="Flowerhorn" />
+            <div class="content">
+              <h3>Flowerhorn</h3>
+              <div class="price-banner"><span>₹8,900</span> ₹7,499</div>
+              <p>The flowerhorn is a fascinating hybrid cichlid fish that does not occur naturally in the wild. It was
+                meticulously bred creating a unique and visually striking fish with an unusual appearance.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(65)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="animal-card">
+            <img src="./Images/fsh3.jpg" alt="Frontosa cichlid" />
+            <div class="content">
+              <h3>Frontosa cichlid</h3>
+              <div class="price-banner"><span>₹12,000</span> ₹8,499</div>
+              <p>The frontosa family refers to a captivating group of fish species within the Cichlidae family,
+                particularly from the genus Cyphotilapia.</p>
+              <div class="btn-group">
+                <button class="glass-btn">Buy Now</button>
+                <button class="glass-btn" @click="addToCart(66)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="scroll-arrow right" onclick="scrollRight(this)">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="exotic-section">
+      <div class="exotic-overlay">
+        <div class="exotic-content">
+          <h2>EXOTIC PETS DEAL ZONE</h2>
+          <p>UPTO 50% OFF</p>
+          <button class="exotic-btn">PETS</button>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <footer>
+      <p>© 2025 PetNirvana | All Rights Reserved | Created by Partha ❤️</p>
+    </footer>
+  </div>
+
+
+  <script>
+    const {
+      createApp
+    } = Vue;
+    const products = {
+      36: {
+        id: 36,
+        name: 'Ragdoll, CAT',
+        price: 17999
+      },
+      37: {
+        id: 37,
+        name: 'Maine Coon, CAT',
+        price: 34999
+      },
+      38: {
+        id: 38,
+        name: 'British Shorthair, CAT',
+        price: 9999
+      },
+      39: {
+        id: 39,
+        name: 'Persian, CAT',
+        price: 44999
+      },
+      40: {
+        id: 40,
+        name: 'Exotic Shorthair, CAT',
+        price: 14999
+      },
+      41: {
+        id: 41,
+        name: 'American Shorthair, CAT',
+        price: 19999
+      },
+      42: {
+        id: 42,
+        name: 'Sphynx, CAT',
+        price: 22999
+      },
+      43: {
+        id: 43,
+        name: 'Oriental, CAT',
+        price: 30999
+      },
+      44: {
+        id: 44,
+        name: 'Bengal, CAT',
+        price: 8999
+      },
+      45: {
+        id: 45,
+        name: 'Scottish Fold, CAT',
+        price: 33999
+      },
+      46: {
+        id: 46,
+        name: 'Siberian Husky, DOG',
+        price: 65999
+      },
+      47: {
+        id: 47,
+        name: 'Beagle, DOG',
+        price: 21499
+      },
+      48: {
+        id: 48,
+        name: 'Great Dane, DOG',
+        price: 49999
+      },
+      49: {
+        id: 49,
+        name: 'Cane Corso, DOG',
+        price: 97199
+      },
+      50: {
+        id: 50,
+        name: 'German Shorthaired Pointer, DOG',
+        price: 45499
+      },
+      51: {
+        id: 51,
+        name: 'Rottweiler, DOG',
+        price: 61999
+      },
+      52: {
+        id: 52,
+        name: 'Miniature Schnauzer, DOG',
+        price: 35499
+      },
+      53: {
+        id: 53,
+        name: 'German Shepherd, DOG',
+        price: 35499
+      },
+      54: {
+        id: 54,
+        name: 'Labrador Retrievers, DOG',
+        price: 15499
+      },
+      55: {
+        id: 55,
+        name: 'Boxer, DOG',
+        price: 68499
+      },
+      56: {
+        id: 56,
+        name: 'Golden Retriever, DOG',
+        price: 30999
+      },
+      57: {
+        id: 57,
+        name: 'Cavalier King Charles Spaniel, DOG',
+        price: 35499
+      },
+      58: {
+        id: 58,
+        name: 'White-Capped Pionus, BIRD, Single',
+        price: 21999
+      },
+      59: {
+        id: 59,
+        name: 'African Grey Parrot, BIRD, Single',
+        price: 33999
+      },
+      60: {
+        id: 60,
+        name: 'Budgie, BIRD, Single',
+        price: 599
+      },
+      61: {
+        id: 61,
+        name: 'Cockatiel, BIRD, Single',
+        price: 1299
+      },
+      62: {
+        id: 62,
+        name: 'Conures, BIRD, Single',
+        price: 14999
+      },
+      63: {
+        id: 63,
+        name: 'Macaw Parrot, BIRD, Single',
+        price: 69999
+      },
+      64: {
+        id: 64,
+        name: 'Blood parrot, FISH',
+        price: 999
+      },
+      65: {
+        id: 65,
+        name: 'Flowerhorn, FISH',
+        price: 7499
+      },
+      66: {
+        id: 66,
+        name: 'Frontosa cichlid, FISH',
+        price: 8499
+      },
+    };
+
+    createApp({
+      data() {
+        return {
+          cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+          showCart: false
+        }
+      },
+      watch: {
+        cartItems: {
+          handler(newVal) {
+            localStorage.setItem('petnirvana-cart', JSON.stringify(newVal));
+          },
+          deep: true
+        }
+      },
+      computed: {
+        cartItemCount() {
+          return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+        },
+        cartTotal() {
+          return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+      },
+      methods: {
+        addToCart(productId) {
+          const existing = this.cartItems.find(item => item.id === productId);
+          if (existing) {
+            existing.quantity++;
+          } else {
+            this.cartItems.push({
+              ...products[productId],
+              quantity: 1
+            });
+          }
+        },
+        removeItem(item) {
+          this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+        },
+        toggleCart() {
+          this.showCart = !this.showCart;
+        }
+      }
+    }).mount('#app');
+
+    function showDiscount() {}
+
+    document.querySelectorAll('.scroll-arrow').forEach(arrow => {
+      arrow.addEventListener('click', function () {});
+    });
+
+    document.querySelector('.close').addEventListener('click', function () {
+      document.getElementById('discountModal').style.display = 'none';
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.scroll-wrapper').forEach(wrapper => {
+      const container = wrapper.querySelector('.scroll-container');
+      const leftBtn = wrapper.querySelector('.scroll-arrow.left');
+      const rightBtn = wrapper.querySelector('.scroll-arrow.right');
+
+      const scrollAmount = 420;
+
+      leftBtn.addEventListener('click', () => {
+        container.scrollBy({
+          left: -scrollAmount,
+          behavior: 'smooth'
+        });
+      });
+      rightBtn.addEventListener('click', () => {
+        container.scrollBy({
+          left: scrollAmount,
+          behavior: 'smooth'
+        });
+      });
+
+      wrapper.addEventListener('mouseenter', () => {
+        window.addEventListener('keydown', keyHandler);
+      });
+      wrapper.addEventListener('mouseleave', () => {
+        window.removeEventListener('keydown', keyHandler);
+      });
+
+      function keyHandler(e) {
+        if (e.key === "ArrowLeft") {
+          container.scrollBy({
+            left: -scrollAmount,
+            behavior: 'smooth'
+          });
+        } else if (e.key === "ArrowRight") {
+          container.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+
+    function openPopup() {
+      document.getElementById('offerModal').style.display = 'block';
+    }
+
+    function closePopup() {
+      document.getElementById('offerModal').style.display = 'none';
+    }
+  </script>
+</body>
+
+</html>

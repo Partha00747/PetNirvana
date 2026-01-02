@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pet Adoption - PetNirvana</title>
+  <link rel="stylesheet" href="adopt.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="../HTML/Adopt.css" />
+</head>
+
+<body>
+  <div id="app">
+    <header class="main-header">
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <a href="./HomePage.html">Home</a>
+        <a href="./NavigateFoods.html">Pet Food</a>
+        <a href="./Emergency.html">Emergency</a>
+        <a href="./WhyUs.html">Why Us?</a>
+        <a href="cart.html" class="cart-icon" style="position: relative;">
+          🛒 <span class="cart-count">{{ cartItemCount }}</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Help Abandoned Pets Find a Loving Home</h1>
+      <p>Thousands of stray and abandoned animals are waiting for a second chance. Be their hero—adopt and give them a
+        forever home.</p>
+      <button class="adopt-btn">🐶 Adopt Now</button>
+    </section>
+
+    <section class="carousel" id="adoptme">
+      <h2>Meet Our "Adopt Me" Stars</h2>
+      <div class="carousel-container">
+        <div class="pet-card">
+          <img src="./Images/Owner1.jpg" alt="Dog 1">
+          <h3>Rocky 🐕</h3>
+          <p>Loyal, brave & friendly</p>
+        </div>
+        <div class="pet-card">
+          <img src="./Images/Owner2.jpg" alt="Cat 1">
+          <h3>Luna 🐈</h3>
+          <p>Calm, cuddly & playful</p>
+        </div>
+        <div class="pet-card">
+          <img src="./Images/Owner3.jpg" alt="Dog 2">
+          <h3>Max 🐾</h3>
+          <p>Energetic & sweet-hearted</p>
+        </div>
+        <div class="pet-card">
+          <img src="./Images/Owner4.jpg" alt="Cat 2">
+          <h3>Whiskers 🐾</h3>
+          <p>Adventurous & smart</p>
+        </div>
+        <div class="pet-card">
+          <img src="./Images/Owner5.jpg" alt="Dog 1">
+          <h3>Nino 🐕</h3>
+          <p>Loyal, brave & friendly</p>
+        </div>
+        <div class="pet-card">
+          <img src="./Images/Owner6.jpg" alt="Dog 1">
+          <h3>Fox 🐕</h3>
+          <p>Loyal, brave & friendly</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="email-section">
+      <h2>Get Notified About New Pets</h2>
+      <p>Subscribe to receive emails about newly rescued pets available for adoption.</p>
+      <form method="POST" action="https://formsubmit.co/YOUR_EMAIL_HERE" style="display:inline;">
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <button type="submit">📬 Subscribe</button>
+      </form>
+    </section>
+
+
+    <section class="testimonials">
+      <h2>Real Stories. Real Love. ❤️</h2>
+      <div class="testimonial-box">
+        <div class="testimonial from-left">
+          <img src="./Images/Owner3.jpg" alt="Arjun & Family" class="testimonial-img">
+          <p>“Adopting Milo was the best decision ever. He’s brought so much joy into our lives.”</p>
+        </div>
+        <div class="testimonial from-right">
+          <img src="./Images/Owner2.jpg" alt="Riya" class="testimonial-img">
+          <p>“From street to sofa - our kitty Misty is now living her best life!”</p>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="glowup-gallery">
+      <h2>📸 Rescue Glow-ups That’ll Melt Your Heart</h2>
+      <div class="gallery-container">
+        <div class="glowup-card">
+          <div class="before">
+            <img src="./Images/bef1.jpg" alt="Before Rescue">
+            <p>Before</p>
+          </div>
+          <div class="after">
+            <img src="./Images/aft2.jpg" alt="After Adoption">
+            <p>After</p>
+          </div>
+        </div>
+
+        <div class="glowup-card">
+          <div class="before">
+            <img src="./Images/aft.jpg" alt="Before Rescue">
+            <p>Before</p>
+          </div>
+          <div class="after">
+            <img src="./Images/bef2.jpg" alt="After Adoption">
+            <p>After</p>
+          </div>
+        </div>
+
+
+        <div class="glowup-card">
+          <div class="before">
+            <img src="./Images/bef3.jpg" alt="Before Rescue">
+            <p>Before</p>
+          </div>
+          <div class="after">
+            <img src="./Images/aft3.jpg" alt="After Adoption">
+            <p>After</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <section class="donate-section" id="donate">
+      <h2>Support Their Rescue Journey</h2>
+      <p>Every contribution helps provide food, shelter, and medical care to these voiceless souls. Your donation can
+        save a life.</p>
+
+      <div class="donate">
+        <div class="thanks">Thank you! 🙏🏼</div>
+        <button type="button" onclick="triggerConfetti()">
+          <div class="top"></div>
+          <div class="inside">
+            <form onsubmit="event.preventDefault(); triggerConfetti();">
+              <input type="text" value="0,00₹" id="donationAmount">
+            </form>
+          </div>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+              </path>
+            </svg>
+            Donate
+          </span>
+        </button>
+      </div>
+    </section>
+
+
+    <footer>
+      &copy; 2025 PetNirvana. All rights reserved. | Created by Partha ❤️
+    </footer>
+  </div>
+
+  <script>
+    const {
+      createApp
+    } = Vue;
+
+    const products = {
+      501: {
+        id: 501,
+        name: 'Adoption Fee - Dog',
+        price: 1500
+      },
+      502: {
+        id: 502,
+        name: 'Adoption Fee - Cat',
+        price: 1000
+      },
+      503: {
+        id: 503,
+        name: 'Adoption Fee - Bird',
+        price: 800
+      }
+    };
+
+    createApp({
+      data() {
+        return {
+          cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || []
+        }
+      },
+      computed: {
+        cartItemCount() {
+          return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+        }
+      },
+      methods: {
+        addToCart(productId) {
+          const existing = this.cartItems.find(item => item.id === productId);
+          if (existing) {
+            existing.quantity++;
+          } else {
+            this.cartItems.push({
+              ...products[productId],
+              quantity: 1
+            });
+          }
+          this.saveCart();
+        },
+        saveCart() {
+          localStorage.setItem('petnirvana-cart', JSON.stringify(this.cartItems));
+        }
+      }
+    }).mount('#app');
+
+
+
+
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 100,
+        origin: {
+          y: 0.6
+        }
+      });
+      alert("Thanks for donating ❤️ You're changing lives!");
+    }
+
+
+
+
+    document.querySelectorAll('.donate').forEach(function (elem) {
+      const inputElement = elem.querySelector('input');
+      const form = elem.querySelector('form');
+
+      const input = SimpleMaskMoney.setMask(inputElement, {
+        prefix: '₹',
+        fixed: true,
+        fractionDigits: 2,
+        decimalSeparator: ',',
+        thousandsSeparator: '.'
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        elem.classList.add('submit');
+      });
+
+      document.addEventListener('click', e => {
+        if (e.target === form || form.contains(e.target)) return;
+        if (e.target === elem || elem.contains(e.target)) {
+          if (!elem.classList.contains('submit')) {
+            if (elem.classList.contains('open')) {
+              elem.classList.add('submit');
+            } else {
+              elem.classList.add('open');
+              setTimeout(() => {
+                inputElement.focus({
+                  preventScroll: true
+                });
+                inputElement.selectionStart = inputElement.selectionEnd = inputElement.value.length;
+              }, 0);
+
+            }
+          }
+          return;
+        }
+        if (!elem.classList.contains('submit')) {
+          elem.classList.remove('open');
+        }
+      });
+    });
+
+    const donationInput = document.getElementById('donationAmount');
+    if (donationInput) {
+      SimpleMaskMoney.setMask(donationInput, {
+        prefix: '₹ ',
+        fixed: true,
+        fractionDigits: 0,
+        decimalSeparator: '',
+        thousandsSeparator: ','
+      });
+    }
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 100,
+        origin: {
+          y: 0.6
+        }
+      });
+      alert("Thanks for donating ❤️ You're changing lives!");
+    }
+
+
+    document.querySelectorAll('.donate button').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const donateDiv = this.closest('.donate');
+        donateDiv.classList.toggle('open');
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://github.com/codermarcos/simple-mask-money/releases/download/v3.0.0/simple-mask-money.js"></script>
+
+
+</body>
+
+</html>

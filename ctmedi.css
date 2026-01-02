@@ -1,0 +1,341 @@
+   @import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+   @import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+   @import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Cabin+Sketch:wght@400;700&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fredericka+the+Great&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nerko+One&family=Oxanium:wght@200..800&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+   body {
+     font-family: Arial, sans-serif;
+     margin: 0;
+     padding: 0;
+     background-color: #fad8ab86;
+     overflow-y: scroll;
+   }
+
+   header {
+     background-color: #ffc081a7;
+     color: #191919;
+     padding: 1em;
+     text-align: center;
+   }
+
+   header h1 {
+     font-family: "Aclonica", sans-serif;
+     font-size: 40px;
+     margin-left: -50px;
+   }
+
+   header p {
+     font-family: "Marko One", serif;
+     font-weight: lighter;
+     font-size: 19px;
+     text-transform: capitalize;
+     letter-spacing: 0.1rem;
+     word-spacing: 0.2rem;
+   }
+
+   header p strong {
+     font-size: 23px;
+     font-weight: 800;
+     color: #000000;
+   }
+
+   body::-webkit-scrollbar {
+     width: 20px;
+     background: #f1f1f1;
+   }
+
+   body::-webkit-scrollbar-thumb {
+     background: #000000;
+     border-radius: 8px;
+     border: 3px solid #f1f1f1;
+     transition: background 0.3s;
+   }
+
+   body::-webkit-scrollbar-thumb:hover {
+     background: #d6a454;
+   }
+
+   body::-webkit-scrollbar-track {
+     background: #e6e6e6;
+     border-radius: 8px;
+   }
+
+   body::-webkit-scrollbar-button:single-button {
+     background-color: #971818;
+     display: block;
+     border-radius: 8px;
+     height: 26px;
+     width: 20px;
+     background-repeat: no-repeat;
+     background-position: center;
+     background-size: 10px;
+     border: none;
+   }
+
+   body::-webkit-scrollbar-button:single-button:vertical:decrement {
+     background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 10L8 6L12 10' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+   }
+
+   body::-webkit-scrollbar-button:single-button:vertical:increment {
+     background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+   }
+
+   body::-webkit-scrollbar-button:single-button:hover {
+     background-color: #d69754;
+   }
+
+   nav {
+     background: transparent;
+     text-align: center;
+     padding: 1em 0;
+     margin-bottom: 1em;
+   }
+
+   nav a {
+     display: inline-block;
+     color: #000000;
+     border: 2px solid #fe7d27;
+     background: transparent;
+     padding: 0.5em 1.5em;
+     margin: 0 0.5em;
+     border-radius: 25px;
+     font-weight: bold;
+     text-decoration: none;
+     font-size: 1.08em;
+     transition:
+       background 0.3s cubic-bezier(.68, -0.55, .27, 1.55),
+       color 0.3s cubic-bezier(.68, -0.55, .27, 1.55),
+       box-shadow 0.3s;
+     box-shadow: 0 2px 8px rgba(39, 94, 254, 0.08);
+     position: relative;
+     overflow: hidden;
+   }
+
+   nav a:hover,
+   nav a:focus {
+     background: linear-gradient(90deg, #ffcc00, #ff8000);
+     color: #fefefe;
+     box-shadow: 0 4px 16px rgba(39, 94, 254, 0.18);
+     outline: none;
+   }
+
+   nav a,
+   nav .dropbtn {
+     display: inline-block;
+     color: #000000;
+     border: 2px solid #fe7d27;
+     background: transparent;
+     padding: 0.5em 1.5em;
+     margin: 0 0.5em;
+     border-radius: 25px;
+     font-weight: bold;
+     text-decoration: none;
+     font-size: 1.08em;
+     transition:
+       background 0.3s cubic-bezier(.68, -0.55, .27, 1.55),
+       color 0.3s cubic-bezier(.68, -0.55, .27, 1.55),
+       box-shadow 0.3s;
+     box-shadow: 0 2px 8px rgba(39, 94, 254, 0.08);
+     position: relative;
+     overflow: hidden;
+     text-align: center;
+     cursor: pointer;
+     vertical-align: middle;
+   }
+
+   nav a:hover,
+   nav .dropbtn:hover {
+     background: linear-gradient(90deg, #ffcc00, #ff8000);
+     color: #fefefe;
+     box-shadow: 0 4px 16px rgba(39, 94, 254, 0.18);
+     outline: none;
+   }
+
+   .dropdown {
+     display: inline-block;
+     position: relative;
+   }
+
+   .toggle-icon {
+     margin-left: 6px;
+   }
+
+   .dropdown-content {
+     display: none;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     background-color: #ffddce46;
+     border-radius: 10px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+     min-width: 180px;
+     z-index: 1000;
+     padding: 8px 0;
+   }
+
+   .dropdown-content a {
+     display: block;
+     padding: 10px 20px;
+     margin: 6px 10px;
+     border: 2px solid #fe7d27;
+     border-radius: 25px;
+     color: #000;
+     text-decoration: none;
+     background-color: #fff;
+     font-weight: bold;
+     font-size: 1em;
+     text-align: center;
+     transition: background 0.3s;
+   }
+
+   .dropdown-content a:hover {
+     background-color: #ff8000;
+     color: #fff;
+   }
+
+   .dropdown.open .dropdown-content {
+     display: block;
+   }
+
+   .container {
+     padding: 2em;
+   }
+
+   .category {
+     margin-bottom: 3em;
+   }
+
+   .category h2 {
+     font-family: "Iceland", sans-serif;
+     color: #720101;
+     border-bottom: 2px solid #ccc;
+     padding-bottom: 0.5em;
+     margin-bottom: 1em;
+     text-align: center;
+     font-size: 40px;
+   }
+
+   .medicine {
+     background-color: #fff;
+     border: 1px solid #ddd;
+     border-radius: 10px;
+     padding: 1.5em;
+     margin-bottom: 2em;
+     display: flex;
+     gap: 1.5em;
+     opacity: 0;
+     transform: translateY(30px);
+     animation: fadeInUp 0.8s ease forwards;
+   }
+
+   .medicine:nth-child(even) {
+     animation-delay: 0.3s;
+   }
+
+   .medicine:nth-child(odd) {
+     animation-delay: 0.1s;
+   }
+
+   @keyframes fadeInUp {
+     to {
+       opacity: 1;
+       transform: translateY(0);
+     }
+   }
+
+   .medicine img {
+     width: 200px;
+     height: 200px;
+     object-fit: cover;
+     border-radius: 8px;
+   }
+
+   .medicine-info {
+     flex: 1;
+   }
+
+   .medicine-info h3 {
+     color: #8f1a74;
+     font-family: "Benne", serif;
+     font-size: 25px;
+   }
+
+   .medicine-info strong {
+     color: rgb(146, 0, 0);
+   }
+
+   .medicine-info p {
+     font-family: "Source Code Pro", monospace;
+   }
+
+   .rating {
+     margin: 0.5em 0;
+     color: #dc9106;
+   }
+
+   .prescription-bar {
+     width: 4cm;
+     height: 20px;
+     border-radius: 10px;
+     margin-top: 0.5em;
+     overflow: hidden;
+     background: #eee;
+     position: relative;
+   }
+
+   .prescription-fill {
+     height: 100%;
+     background-color: #27ae60;
+     transition: width 0.5s ease;
+   }
+
+   .vote-buttons {
+     margin-top: 0.5em;
+   }
+
+   .vote-buttons button {
+     margin-right: 10px;
+     padding: 5px 10px;
+     border: none;
+     border-radius: 5px;
+     cursor: pointer;
+   }
+
+   .vote-buttons button {
+     background-color: #f0f0f0;
+     color: #333;
+     border: none;
+     margin-right: 10px;
+     padding: 5px 10px;
+     font-size: 16px;
+     border-radius: 6px;
+     cursor: pointer;
+     transition: transform 0.2s ease, background-color 0.2s, color 0.2s;
+   }
+
+   .vote-buttons .like:hover {
+     background-color: #4caf50;
+     color: #fff;
+     transform: scale(1.15);
+   }
+
+   .vote-buttons .dislike:hover {
+     background-color: #f44336;
+     color: #fff;
+     transform: scale(1.15);
+   }
+
+   .vote-buttons .like {
+     background-color: #2ecc71;
+     color: white;
+   }
+
+   .vote-buttons .dislike {
+     background-color: #e74c3c;
+     color: white;
+   }
+
+   .buyers-count {
+     margin-top: 0.5em;
+     font-size: 0.95em;
+     color: #333;
+   }

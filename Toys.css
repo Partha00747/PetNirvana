@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Cabin+Sketch:wght@400;700&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fredericka+the+Great&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nerko+One&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+header,
+footer {
+  background: #111;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h2 {
+  font-family: "Aclonica", sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f4e1ff;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  margin: 0;
+  padding: 0;
+}
+
+header ul,
+footer ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+header ul li a,
+footer ul li {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+header ul li a:hover {
+  color: #0ff;
+}
+
+.section-title {
+  font-family: "Bona Nova SC", serif;
+  font-size: 2.5rem;
+  margin: 2rem auto;
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  background: linear-gradient(100deg, #fff, #facc15, #fff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 10s infinite linear;
+  border-bottom: 2px solid #facc15;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -140% center;
+  }
+
+  50% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.pet-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 1;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+.pet-section main {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 2rem;
+}
+
+.collapsible-box.collapsed {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.collapsible-box {
+  max-height: 1000px;
+  transition: max-height 0.5s ease;
+}
+
+
+.category {
+  margin-bottom: 2rem;
+  padding: 0.7rem 2rem;
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+.subcategory-title {
+  font-size: 1.5rem;
+  color: #0ff;
+  margin: 1rem 0;
+}
+
+.carousel {
+  display: flex;
+  overflow: auto;
+  gap: 1rem;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+}
+
+.item-box {
+  min-width: 250px;
+  height: 350px;
+  perspective: 1000px;
+  position: relative;
+  cursor: pointer;
+}
+
+.item-inner {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.item-box:hover .item-inner {
+  transform: rotateY(180deg);
+}
+
+.item-front,
+.item-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #222;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.item-front img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 1px solid #0ff;
+}
+
+.item-front .info {
+  font-family: "MuseoModerno", sans-serif;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.item-front .price {
+  color: #0f0;
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+  position: relative;
+  margin-left: 150px;
+  font-weight: bold;
+}
+
+.item-front .price::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  background: #222;
+  color: #0ff;
+  padding: 5px;
+  font-size: 0.8rem;
+  border: 1px solid #0ff;
+  border-radius: 5px;
+  top: -2rem;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.item-front .price:hover::after {
+  opacity: 1;
+}
+
+.item-back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+}
+
+.item-back .desc {
+  font-size: 0.9rem;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.cart-controls input {
+  width: 40px;
+  text-align: center;
+}
+
+.add-btn {
+  background: #0ff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.buy-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  padding: 8px 16px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+  box-shadow: 0 4px 12px rgba(255, 75, 43, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.add-btn:hover {
+  background: #0cf;
+}
+
+.buy-btn {
+  background-color: #ff5722;
+}
+
+.carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 20px;
+  padding: 10px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: #fff;
+  font-size: 1.8em;
+  cursor: pointer;
+  padding: 10px 15px;
+  z-index: 2;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.arrow:hover {
+  background: #000;
+}
+
+.arrow.left {
+  left: 0;
+}
+
+.arrow.right {
+  right: 0;
+}
+
+.item {
+  min-width: 200px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fdfdfd;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.item:hover {
+  transform: rotateY(180deg);
+}
+
+.buy-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #ff5a5f;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.buy-btn:hover {
+  background: #e04a4f;
+}
+
+
+
+
+
+footer {
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.collapsible-box.collapsed {
+  display: none;
+}
+
+.collapsed .category-content {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0ff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.subcategory-title.collapsible-toggle {
+  font-family: "Montserrat Alternates", sans-serif;
+  padding: 20px;
+  font-size: 1.6em;
+  color: #000000;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+  font-weight: bold;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  text-shadow: 0.5px 0.5px 0.5px #000;
+}
+
+.subcategory-title[data-type="accessories"] {
+  background-image: url('./Images/Acc_BG.jpg');
+}
+
+.subcategory-title[data-type="toys"] {
+  background-image: url('./Images/Toy_BG.jpg');
+}
+
+.subcategory-title[data-type="medicines"] {
+  background-image: url('./Images/Medicine_bg.jpg');
+}
+
+.pet-section {
+  padding: 40px;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-family: "Aclonica", sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff2d81;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  user-select: none;
+  text-shadow: 0 2px 10px rgba(238, 38, 119, 0.08);
+  transition: color 0.3s;
+}
+
+.logo:hover {
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff7f0;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #293241;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.2s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ee2677;
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  color: #ee2677;
+}

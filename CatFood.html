@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetNirvana - Cat Food</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="CatFood.css">
+    <style>
+        .cartIcon {
+            position: relative;
+            display: inline-block;
+        }
+        .cartCount {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="brandMark">🐾 PetNirvana</div>
+            <nav>
+                <ul>
+                    <li><a href="./HomePage.html">Home</a></li>
+                    <li class="navDrop">
+                        <a href="#" class="dropBtn">Pet Food ▼</a>
+                        <div class="dropMenu">
+                            <a href="./DogFood.html">Dog Food</a>
+                            <a href="./CatFood.html">Cat Food</a>
+                            <a href="./FishFood.html">Fish Food</a>
+                            <a href="./BirdFood.html">Bird Food</a>
+                        </div>
+                    </li>
+                    <li><a href="./Toys.html">Toys</a></li>
+                    <li><a href="./Grooming.html"> Grooming</a></li>
+                    <li><a href="./WhyUs.html">About Us</a></li>
+                    <li class="cartIcon">
+                        <a href="cart.html" style="color: inherit; text-decoration: none;">
+                            🛒 <span class="cartCount">{{ cartItemCount }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="bounceBG"></div>
+            <h1 class="sectionTitle neonText">CAT FoodS</h1>
+            <div class="foodWrap">
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood15.png" alt="Cat Food">
+                    <h3>Classic Patè</h3>
+                    <p class="priceTag">₹399</p>
+                    <p>Salmon flavor, 550g pack</p>
+                    <button @click="addToCart(21)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood.png" alt="Cat Food">
+                    <h3>Me-O</h3>
+                    <p class="priceTag">₹699</p>
+                    <p>Nutrition Mix, 1Kg pack</p>
+                    <button @click="addToCart(22)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood2.png" alt="Cat Food">
+                    <h3>Liberty</h3>
+                    <p class="priceTag">₹299</p>
+                    <p>Tuna & Pumpkin Mix, 550g pack</p>
+                    <button @click="addToCart(23)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood3.png" alt="Cat Food">
+                    <h3>Meat Up</h3>
+                    <p class="priceTag">₹1799</p>
+                    <p>Egg & Chicken Mix, 3Kg pack</p>
+                    <button @click="addToCart(24)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood14.png" alt="Cat Food">
+                    <h3>Indoor Patè</h3>
+                    <p class="priceTag">₹499</p>
+                    <p>Milk & Sulmon Mix, 550g pack</p>
+                    <button @click="addToCart(25)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood5.png" alt="Cat Food">
+                    <h3>Tiki Cat</h3>
+                    <p class="priceTag">₹799</p>
+                    <p>Wild Sulmon Mix, 350g pack</p>
+                    <button @click="addToCart(26)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood6.png" alt="Cat Food">
+                    <h3>Let's Bite</h3>
+                    <p class="priceTag">₹2299</p>
+                    <p>Wild Fish Mix, 5Kg pack</p>
+                    <button @click="addToCart(27)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood7.png" alt="Cat Food">
+                    <h3>Weruva Kitten</h3>
+                    <p class="priceTag">₹899</p>
+                    <p>Liver & fish Mix, 700g pack</p>
+                    <button @click="addToCart(28)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood13.png" alt="Cat Food">
+                    <h3>Patè</h3>
+                    <p class="priceTag">₹499</p>
+                    <p>Balanced diet, 350g pack</p>
+                    <button @click="addToCart(29)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood16.png" alt="Cat Food">
+                    <h3>Prime Filets</h3>
+                    <p class="priceTag">₹449</p>
+                    <p>All-in-One, 500g pack</p>
+                    <button @click="addToCart(30)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood10.png" alt="Cat Food">
+                    <h3>Royal Canin</h3>
+                    <p class="priceTag">₹899</p>
+                    <p>Instinctive, 1Kg pack</p>
+                    <button @click="addToCart(31)">Add to Cart</button>
+                </div>
+
+                <div class="foodCard">
+                    <img src="./Images/Cat Food/catfood11.png" alt="Cat Food">
+                    <h3>Bellotta</h3>
+                    <p class="priceTag">₹999</p>
+                    <p>Nutrition Mix, 800g Pack</p>
+                    <button @click="addToCart(32)">Add to Cart</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 PetNirvana. All rights reserved. Created by Partha ❤️</p>
+        </footer>
+
+        <script>
+            const { createApp } = Vue;
+            const products = {
+                21: { id: 21, name: 'Classic Patè', price: 399 },
+                22: { id: 22, name: 'Me-O', price: 699 },
+                23: { id: 23, name: 'Liberty', price: 299 },
+                24: { id: 24, name: 'Meat Up', price: 1799 },
+                25: { id: 25, name: 'Indoor Patè', price: 499 },
+                26: { id: 26, name: 'Tiki Cat', price: 799 },
+                27: { id: 27, name: 'Let\'s Bite', price: 2299 },
+                28: { id: 28, name: 'Weruva Kitten', price: 899 },
+                29: { id: 29, name: 'Patè', price: 499 },
+                30: { id: 30, name: 'Prime Filets', price: 449 },
+                31: { id: 31, name: 'Royal Canin', price: 899 },
+                32: { id: 32, name: 'Bellotta', price: 999 }
+            };
+
+            createApp({
+                data() {
+                    return {
+                        cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || []
+                    }
+                },
+                computed: {
+                    cartItemCount() {
+                        return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+                    }
+                },
+                methods: {
+                    addToCart(productId) {
+                        const existing = this.cartItems.find(item => item.id === productId);
+                        if (existing) {
+                            existing.quantity++;
+                        } else {
+                            this.cartItems.push({
+                                ...products[productId],
+                                quantity: 1
+                            });
+                        }
+                        this.saveCart();
+                    },
+                    saveCart() {
+                        localStorage.setItem('petnirvana-cart', JSON.stringify(this.cartItems));
+                    }
+                }
+            }).mount('#app');
+        </script>
+    </div>
+</body>
+</html>

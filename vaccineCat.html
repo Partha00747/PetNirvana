@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cats Vaccination Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="vaccineCat.css">
+</head>
+
+<body>
+  <header class="topBar">
+    <nav class="navBar">
+      <div class="navGroup navLeft">
+        <a href="./HomePage.html" class="navBtn">Home</a>
+        <a href="./WhyUs.html" class="navBtn">About</a>
+      </div>
+      <h1 class="brandMark">🐾 PetNirvana</h1>
+      <div class="navGroup navRight">
+        <a href="./vaccine.html" class="navBtn">Dog Vaccination</a>
+        <a href="./" class="navBtn">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="videoSec">
+    <video src="./Video/vd88.mp4" autoplay muted playsinline loop></video>
+    <div class="videoOverlay">
+      <div>Cat Vaccination Guide</div>
+      <div class="presUpload">
+        <h5>Upload Your Prescription</h5>
+        <input type="file" id="prescription" name="prescription" accept=".jpg,.jpeg,.png,.pdf">
+        <label for="prescription">Choose file</label>
+      </div>
+    </div>
+  </div>
+
+  <section class="vaccineShow">
+    <h3>Essential Vaccines for Your Cat</h3>
+    <div class="vaccineList">
+
+      <div class="vaccineCard" data-aos="fade-up">
+        <div class="vaccineImg">
+          <img src="./Medicines/ctvac1.jpeg" alt="FVRCP Vaccine">
+        </div>
+        <div class="vaccineInfo">
+          <h4>FVRCP Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against Feline Viral Rhinotracheitis (herpesvirus), Calicivirus, and
+            Panleukopenia (distemper).</p>
+          <p><strong>Duration:</strong> Initial kitten series, then booster every 1-3 years.</p>
+          <p><strong>Recommended Age:</strong> Start at 6-8 weeks, repeat every 3-4 weeks until 16-20 weeks old, then
+            boosters.</p>
+          <p><strong>Notes:</strong> Core vaccine for all cats and kittens.</p>
+          <div class="priceRow">
+            <span class="localPrice">₹950</span>
+            <span class="ourPrice">₹700</span>
+            <span class="discountBadge">-26%</span>
+          </div>
+          <button class="addCartBtn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="vaccineCard" data-aos="fade-up">
+        <div class="vaccineImg">
+          <img src="./Medicines/ctvac2.jpeg" alt="Rabies Vaccine">
+        </div>
+        <div class="vaccineInfo">
+          <h4>Rabies Vaccine</h4>
+          <p><strong>Purpose:</strong> Prevents rabies, a fatal viral disease transmissible to humans and animals.</p>
+          <p><strong>Duration:</strong> First at 12-16 weeks, then booster every 1-3 years as required by law.</p>
+          <p><strong>Recommended Age:</strong> 12-16 weeks and older.</p>
+          <p><strong>Notes:</strong> Core vaccine; legally required in most areas.</p>
+          <div class="priceRow">
+            <span class="localPrice">₹900</span>
+            <span class="ourPrice">₹650</span>
+            <span class="discountBadge">-28%</span>
+          </div>
+          <button class="addCartBtn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="vaccineCard" data-aos="fade-up">
+        <div class="vaccineImg">
+          <img src="./Medicines/ctvac3.jpg" alt="Feline Leukemia Vaccine">
+        </div>
+        <div class="vaccineInfo">
+          <h4>FeLV Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against Feline Leukemia Virus, which can cause cancer and immune
+            suppression.</p>
+          <p><strong>Duration:</strong> Initial series as kitten, then annual booster for at-risk cats.</p>
+          <p><strong>Recommended Age:</strong> Start at 8-12 weeks, second dose after 3-4 weeks, then annual if at risk.
+          </p>
+          <p><strong>Notes:</strong> Core for kittens, non-core for low-risk adults.</p>
+          <div class="priceRow">
+            <span class="localPrice">₹1000</span>
+            <span class="ourPrice">₹750</span>
+            <span class="discountBadge">-25%</span>
+          </div>
+          <button class="addCartBtn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="vaccineCard" data-aos="fade-up">
+        <div class="vaccineImg">
+          <img src="./Medicines/ctvac4.jpg" alt="Chlamydia Vaccine">
+        </div>
+        <div class="vaccineInfo">
+          <h4>Chlamydia Vaccine</h4>
+          <p><strong>Purpose:</strong> Protects against Chlamydophila felis, which causes conjunctivitis and respiratory
+            issues.</p>
+          <p><strong>Duration:</strong> Initial series, then annual booster if recommended by vet.</p>
+          <p><strong>Recommended Age:</strong> Start at 9 weeks, second dose after 3-4 weeks, then annual if needed.</p>
+          <p><strong>Notes:</strong> Non-core; recommended for multi-cat households or at-risk cats.</p>
+          <div class="priceRow">
+            <span class="localPrice">₹800</span>
+            <span class="ourPrice">₹600</span>
+            <span class="discountBadge">-25%</span>
+          </div>
+          <button class="addCartBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="siteFooter">
+    <p>&copy; 2025 Dog Vaccination Guide. All rights reserved. | Created by Partha ❤️</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #a3c3e973;
+  color: #1b3a2f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body::-webkit-scrollbar {
+  width: 15px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #112e52;
+  border-radius: 8px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #e0f2ef;
+  border-radius: 8px;
+}
+
+.topBar {
+  background: #1d4e89;
+  color: #fff;
+  letter-spacing: 1px;
+  padding: 0;
+}
+
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  position: relative;
+}
+
+.brandMark {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: "Aclonica", sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.navGroup {
+  display: flex;
+  gap: 50px;
+}
+
+.navBtn {
+  background: #fff;
+  color: #000000;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.navBtn:hover {
+  background: #151331;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .navBar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .brandMark {
+    order: -1;
+    margin-bottom: 10px;
+  }
+}
+
+.siteFooter {
+  background: #1d4e89;
+  color: #fff;
+  text-align: center;
+  padding: 18px 0;
+  letter-spacing: 1px;
+}
+
+.videoSec {
+  width: 100vw;
+  padding: 0;
+  border-radius: 0;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+.videoSec video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1d4e8965;
+  color: #fff;
+  padding: 24px 60px 34px 60px;
+  border-radius: 18px;
+  font-size: 2.2rem;
+  font-weight: bold;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  text-align: center;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.presUpload {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  padding: 10px 20px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.presUpload h5 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+.presUpload input[type="file"] {
+  display: none;
+}
+
+.presUpload label {
+  background: #fff;
+  color: #03257c;
+  padding: 6px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  margin-bottom: 0;
+}
+
+.presUpload label:hover {
+  background: #1303f492;
+  color: #fff;
+}
+
+.vaccineShow {
+  max-width: 1100px;
+  margin: 0 auto 40px auto;
+  padding: 0 16px;
+}
+
+.vaccineShow h3 {
+  margin-top: 70px;
+  text-align: center;
+  margin-bottom: 32px;
+  margin-left: 285px;
+  font-size: 2rem;
+  font-family: "Mali", cursive;
+  color: #0316a2;
+  border: 3px solid #090760;
+  border-radius: 12px;
+  padding: 16px 25px;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.vaccineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.vaccineImg img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #e0f2ef;
+  margin-bottom: 12px;
+  border: 2px solid #1b7f5a22;
+}
+
+@media (max-width: 900px) {
+  .vaccineList {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .vaccineCard {
+    width: 90vw;
+    max-width: 400px;
+  }
+}
+
+.vaccineCard {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(27, 127, 90, 0.10);
+  width: 320px;
+  padding: 18px 18px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 24px auto;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vaccineCard:hover {
+  transform: translateY(-7px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(27, 35, 127, 0.127);
+}
+
+.vaccineInfo h4 {
+  color: #1a2583;
+  margin: 8px 0 4px 0;
+  font-size: 1.28rem;
+  text-align: center;
+}
+
+.vaccineInfo p {
+  margin: 4px 0;
+  font-size: 0.98rem;
+  color: #1b1d3a;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 12px;
+}
+
+.localPrice {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 1rem;
+}
+
+.ourPrice {
+  color: #1b397f;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.discountBadge {
+  background: #e53935;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.addCartBtn {
+  margin-top: 14px;
+  width: 100%;
+  background: #1b397f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 0;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.addCartBtn:hover {
+  background: #14165c;
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Cat Food</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="Grooming.css">
+  <style>
+    .cart-icon {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 12px;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <ul>
+          <li><a href="./HomePage.html">Home</a></li>
+          <li><a href="./NavigateFoods.html">Pet Food</a></li>
+          <li><a href="./PetSale.html">Pet Sale</a></li>
+          <li class="dropdown">
+            <a href="#">Healthcare ▼</a>
+            <ul class="submenu">
+              <li class="dropdown-submenu open-left">
+                <a href="#">Vaccines ▶</a>
+                <ul class="submenu-level2">
+                  <li><a href="./vaccine.html">Dog Vaccine</a></li>
+                  <li><a href="./vaccineCat.html">Cat Vaccine</a></li>
+                </ul>
+              </li>
+              <li class="dropdown-submenu open-left">
+                <a href="#">Medicines ▶</a>
+                <ul class="submenu-level2">
+                  <li><a href="./dgmedi.html">Dog Medicines</a></li>
+                  <li><a href="./ctmedi.html">Cat Medicines</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="cart-icon">
+            <a href="cart.html" style="color: inherit; text-decoration: none;">
+              🛒 <span class="cart-count">{{ cartItemCount }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="carousel-section">
+        <h2>🎉 Grooming for Special Occasions</h2>
+        <p>Let your pets shine on birthdays, weddings, and festive events with our special grooming styles!</p>
+
+        <div class="carousel-container">
+          <button class="nav left">&#10094;</button>
+          <div class="carousel-track">
+            <div class="video-thumb" data-video="./Video/Groom/groom3.mp4">
+              <img src="./Images/Img75.jpg" alt="Video 1">
+              <span>💍 Wedding Ready</span>
+            </div>
+            <div class="video-thumb" data-video="./Video/Groom/groom.mp4">
+              <img src="./Images/Img76.jpg" alt="Video 2">
+              <span>🎂 Birthday Glow-up</span>
+            </div>
+            <div class="video-thumb" data-video="./Video/Groom/groom2.mp4">
+              <img src="./Images/Img81.jpg" alt="Video 2">
+              <span>🌸 Spring Chic Trim</span>
+            </div>
+            <div class="video-thumb" data-video="./Video/Groom/petnew6.mp4">
+              <img src="./Images/Img78.jpg" alt="Video 2">
+              <span>🌟 Red Carpet Fluff</span>
+            </div>
+            <div class="video-thumb" data-video="./Video/Groom/groomear.mp4">
+              <img src="./Images/Img79.jpg" alt="Video 3">
+              <span>🎂 Birthday Glow-up</span>
+            </div>
+            <div class="video-thumb" data-video="./Video/Groom/petnew3.mp4">
+              <img src="./Images/Img80.jpg" alt="Video 4">
+              <span>💖 Date Night Shine</span>
+            </div>
+          </div>
+          <button class="nav right">&#10095;</button>
+        </div>
+      </section>
+
+
+
+      <section class="carousel-section second-carousel">
+        <h2>✨ Everyday Grooming Styles</h2>
+        <p>Discover our gentle daily grooming routines for healthy and happy pets!</p>
+
+        <div class="carousel-wrapper">
+          <button class="nav-btn left">&#10094;</button>
+          <div class="video-carousel">
+            <div class="video-card" data-video="./Video/Groom/petnew2.mp4">
+              <img src="./Images/Img76.jpg" alt="Everyday Grooming 1">
+              <span>🧼 Fresh Fur Finish</span>
+            </div>
+            <div class="video-card" data-video="./Video/Groom/petnew8.mp4">
+              <img src="./Images/Img82.jpg" alt="Everyday Grooming 2">
+              <span>🪮 Quick Clean Up</span>
+            </div>
+            <div class="video-card" data-video="./Video/Groom/petnew9.mp4">
+              <img src="./Images/Img84.jpg" alt="Everyday Grooming 3">
+              <span>🌿 Natural Coat Cleanse</span>
+            </div>
+            <div class="video-card" data-video="./Video/Groom/groom2.mp4">
+              <img src="./Images/DgG.jpg" alt="Everyday Grooming 4">
+              <span>✂️ Snout & Tail Tidy</span>
+            </div>
+          </div>
+          <button class="nav-btn right">&#10095;</button>
+        </div>
+      </section>
+
+
+
+      <section class="glass-video-section">
+        <h2>🐾 What Type of Pet Care We Provide</h2>
+        <p>Explore our top services designed to pamper your furry friends!</p>
+
+        <div class="glass-video-grid">
+          <div class="glass-video-box" data-video="./Video/video.mp4">
+            <video src="./Video/Groom/groomdog.mp4" muted loop></video>
+            <div class="overlay-text">Luxury Bathing</div>
+          </div>
+
+          <div class="glass-video-box" data-video="./videos/spa.mp4">
+            <video src="./Video/Groom/groomcatty.mp4" muted loop></video>
+            <div class="overlay-text">Fragrance Mist</div>
+          </div>
+
+          <div class="glass-video-box" data-video="./videos/nails.mp4">
+            <video src="./Video/Groom/groomcatnail.mp4" muted loop></video>
+            <div class="overlay-text">Nail Clipping</div>
+          </div>
+
+          <div class="glass-video-box" data-video="./videos/haircut.mp4">
+            <video src="./Video/Groom/groomcat.mp4" muted loop></video>
+            <div class="overlay-text">Styling & Haircuts</div>
+          </div>
+
+          <div class="glass-video-box" data-video="./videos/earclean.mp4">
+            <video src="./Video/Groom/petnew.mp4" muted loop></video>
+            <div class="overlay-text">Coat Cleanse</div>
+          </div>
+
+          <div class="glass-video-box" data-video="./videos/teeth.mp4">
+            <video src="./Video/Groom/petnew11.mp4" muted loop></video>
+            <div class="overlay-text">Trimming</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scroll-reveal-section">
+        <h2>🎥 Behind the Scenes: Our Grooming Studio</h2>
+        <p>Get a sneak peek into our clean, pet-friendly, and luxurious grooming environment!</p>
+
+        <div class="scroll-reveal-video-grid">
+          <div class="reveal-item">
+            <video src="./Video/Groom/petnew5.mp4" muted autoplay loop></video>
+          </div>
+          <div class="reveal-item">
+            <video src="./Video/Groom/petnew10.mp4" muted autoplay loop></video>
+          </div>
+          <div class="reveal-item">
+            <video src="./Video/Groom/petnew7.mp4" muted autoplay loop></video>
+          </div>
+        </div>
+      </section>
+
+      <div class="video-popup" id="videoPopup">
+        <video id="popupVideo" controls autoplay></video>
+        <span class="close-popup" onclick="closePopup()">✖</span>
+      </div>
+
+      <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+          <span class="close-btn">&times;</span>
+          <video controls autoplay id="modalVideo"></video>
+        </div>
+      </div>
+
+      <section class="testimonial-section">
+        <h2>🐾 What Our Customers Say</h2>
+
+        <div class="testimonial-slider no-arrows">
+
+          <div class="testimonial">
+            <img src="https://i.pravatar.cc/80?img=3" alt="Priya" class="author-img">
+            <div class="testimonial-content">
+              <p>“Absolutely loved the grooming session for my dog! He looked like a star afterwards.”</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+              <div class="author">— Suvankar M.</div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <img src="https://i.pravatar.cc/80?img=7" alt="Karan" class="author-img">
+            <div class="testimonial-content">
+              <p>“Very gentle with my cat. Super professional and loving staff!”</p>
+              <div class="rating">⭐⭐⭐⭐</div>
+              <div class="author">— Karan C.</div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <img src="https://i.pravatar.cc/80?img=10" alt="Aditi" class="author-img">
+            <div class="testimonial-content">
+              <p>“My puppy enjoyed the spa. I enjoyed the results. Definitely booking again!”</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+              <div class="author">— Aditi V.</div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Rohit" class="author-img">
+            <div class="testimonial-content">
+              <p>“Excellent grooming! My dog was so happy, and smelled amazing too.”</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+              <div class="author">— Rohit K.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="booking-section">
+        <h2>📅 Book a Grooming Appointment</h2>
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="tel" placeholder="Phone" required>
+          <input type="date" required>
+          <select>
+            <option selected disabled>Select Grooming Package</option>
+            <option>Basic Wash</option>
+            <option>Premium Styling</option>
+            <option>Occasion Grooming</option>
+          </select>
+          <br>
+          <button type="submit">Book Now</button>
+        </form>
+      </section>
+
+      <section class="packages-section">
+        <h2>🎁 Our Special Grooming Packages</h2>
+        <div class="packages">
+          <div class="package">
+            <h3>Basic Clean-Up</h3>
+            <p>Shampoo, blow-dry, nail trim.</p>
+            <div class="package-price">₹499</div>
+
+          </div>
+          <div class="package">
+            <h3>Premium Spa</h3>
+            <p>Basic Clean-Up + massage + deodorizing spray.</p>
+            <div class="package-price">₹999</div>
+          </div>
+          <div class="package">
+            <h3>Occasion Styling</h3>
+            <p>Style cuts, accessories for birthdays & weddings.</p>
+            <div class="package-price">₹1499</div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+    </main>
+
+    <footer>
+      <p>© 2025 PetNirvana. All rights reserved. Created by Partha ❤️</p>
+    </footer>
+
+
+
+    <script src="Grooming.js"></script>
+  </div>
+
+
+
+</body>
+
+</html>

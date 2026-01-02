@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Our Pet Food Range</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="NavigateFoods.css">
+</head>
+
+<body>
+  <header class="heroSection">
+    <div class="heroText">
+      <h1> <strong>🐾PetNirvana</strong> <br>Welcome to Our Pet Food Range</h1>
+      <p>Your pets deserve the best! Explore food that keeps them happy and healthy.</p>
+      <div class="heroBtns">
+        <a href="./HomePage.html" class="heroBtn">Home</a>
+        <a href="./Toys.html" class="heroBtn">Toys </a>
+        <a href="./PetSale.html" class="heroBtn">Pets</a>
+        <a href="./Adopt.html" class="heroBtn">Adopt</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="foodGrid">
+    <div class="foodCard fadeZoom">
+      <video width="100%" height="auto" autoplay muted loop>
+        <source src="./Video/Dogggo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <h2>Dog Food</h2>
+      <p>High-quality, nutritious food for your loyal companion.</p>
+      <a href="dogfood.html" class="actBtn">Browse </a>
+    </div>
+
+    <div class="foodCard fadeZoom">
+      <video width="100%" height="auto" autoplay muted loop>
+        <source src="./Video/Kittty.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <h2>Cat Food</h2>
+      <p>Delicious meals crafted for your feline friend that seems tasty.</p>
+      <a href="catfood.html" class="actBtn">Browse </a>
+    </div>
+
+    <div class="foodCard fadeZoom">
+      <video width="100%" height="auto" autoplay muted loop>
+        <source src="./Video/Fishhh.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <h2>Fish Food</h2>
+      <p>Ensure your fish stay healthy with the right food.</p>
+      <a href="fishfood.html" class="actBtn">Browse</a>
+    </div>
+
+    <div class="foodCard fadeZoom">
+      <video width="100%" height="auto" autoplay muted loop>
+        <source src="./Video/Birddddd.MP4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <h2>Bird Food</h2>
+      <p>Fresh, tasty food for your colorful birds.</p>
+      <a href="birdfood.html" class="actBtn">Browse</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Pet Food Company. All rights reserved. | Created by Partha ❤️</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      const elements = document.querySelectorAll('.fadeZoom');
+      elements.forEach(function (element) {
+        if (element.getBoundingClientRect().top < window.innerHeight) {
+          element.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

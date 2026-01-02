@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Shipping</title>
+  <link rel="stylesheet" href="shipping.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+  <video id="background-video" autoplay muted loop>
+    <source src="./Video/vd13.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+
+
+  <div id="app">
+    <!-- Header Section -->
+    <header class="main-header">
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <a href="./HomePage.html">Home</a>
+        <a href="./Cart.html">Cart</a>
+        <a href="./ContactUS.html">Contact Us</a>
+        <a href="http://localhost/Pet/index.php">Account</a>
+      </nav>
+    </header>
+
+    <!-- Checkout Progress -->
+    <div class="checkout-progress">
+      <span class="step">Cart</span>
+      <span class="divider">›</span>
+      <span class="step active">Shipping</span>
+      <span class="divider">›</span>
+      <span class="step">Payment</span>
+    </div>
+
+    <!-- Shipping Details Form -->
+    <main class="shipping-container">
+      <h1>Shipping Details</h1>
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>₹{{ cartTotal.toFixed(2) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>GST (5%):</span>
+          <span>₹{{ gst }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Convenience Fee (2%):</span>
+          <span>₹{{ tax }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Fee:</span>
+          <span>₹120</span>
+        </div>
+        <div class="summary-row total">
+          <span><strong>Total to Pay:</strong></span>
+          <span><strong>₹{{ totalToPay }}</strong></span>
+        </div>
+      </div>
+
+
+      <form class="shipping-form" @submit="handleFormSubmit">
+        <h2>Enter Your Shipping Information</h2>
+        <label for="name">Full Name</label>
+        <input type="text" v-model="fullName" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="address">Shipping Address</label>
+        <textarea v-model="address" id="address" name="address" placeholder="Enter your address" required></textarea>
+
+        <label for="city">City</label>
+        <input type="text" v-model="city" id="city" name="city" placeholder="Enter your city" required>
+
+        <label for="zip">Zip Code</label>
+        <input type="text" v-model="zip" id="zip" name="zip" placeholder="Enter your zip code" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" v-model="phone" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+        <button type="submit" class="proceed-btn">
+          <span v-if="isLoading">
+            <div class="dot-loader"></div>
+            <div class="dot-loader"></div>
+            <div class="dot-loader"></div>
+            <div class="dot-loader"></div>
+          </span>
+          <span v-else>Proceed to Payment</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>© 2025 PetNirvana. All rights reserved. 🐾</footer>
+  </div>
+
+
+
+  <script src="shipping.js"></script>
+</body>
+
+</html>

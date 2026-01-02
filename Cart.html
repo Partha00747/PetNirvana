@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PetNirvana - Cart</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+  <video id="background-video" autoplay muted loop>
+    <source src="./Video/vd13.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="blur-overlay"></div>
+  <div id="app">
+    <header class="main-header">
+      <div class="logo">🐾 PetNirvana</div>
+      <nav>
+        <a href="./HomePage.html">Home</a>
+        <a href="./WhyUs.html">FAQs</a>
+        <a href="./ContactUS.html">Contact Us</a>
+        <a href="http://localhost/Pet/index.php">Account</a>
+        <!-- Cart Button -->
+        <a class="cart-icon" href="cart.html" style="position: relative;">
+          🛒 <span class="cart-count" style="position:absolute;top:-8px;right:-8px;">{{ cartItemCount }}</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Cart Contents -->
+    <div class="checkout-progress">
+      <span class="step active">Cart</span>
+      <span class="divider">›</span>
+      <span class="step">Shipping</span>
+      <span class="divider">›</span>
+      <span class="step">Payment</span>
+    </div>
+
+    <main class="cart-container">
+      <h1>Your Shopping Cart</h1>
+      <div class="empty-cart" v-if="cartItems.length === 0">
+        Your cart is empty. <a href="../PetNirvana/FrontPage.html">Continue shopping</a>
+      </div>
+      <div v-else="">
+        <div :key="item.id" class="cart-item" v-for="item in cartItems">
+          <div class="item-info">
+            <h3>{{ item.name }}</h3>
+            <p>Price: ₹{{ item.price }}</p>
+          </div>
+          <div class="quantity-controls">
+            <button @click="updateQuantity(item, -1)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button @click="updateQuantity(item, 1)">+</button>
+          </div>
+          <div class="item-total">
+            <p>₹{{ (item.price * item.quantity).toFixed(2) }}</p>
+            <button @click="removeItem(item)" class="remove-btn">Remove</button>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span>₹{{ cartTotal.toFixed(2) }}</span>
+          </div>
+          <button class="checkout-btn" @click="showPopup" @click="saveCartTotal">Proceed to Checkout</button>
+        </div>
+
+
+
+      </div>
+    </main>
+
+    <!-- Checkout Modal Popup -->
+    <div v-if="showCheckoutPopup" class="checkout-popup">
+      <div class="popup-content">
+        <h2>Order Confirmation</h2>
+        <p>Review your order details before proceeding to payment.</p>
+        <div class="summary">
+          <p><strong>Price:</strong> ₹{{ cartTotal.toFixed(2) }}</p>
+          <p><strong>GST (5%):</strong> ₹{{ (cartTotal * 0.05).toFixed(2) }}</p>
+
+          <p><strong>Convenience Fee (2%):</strong> ₹{{ (cartTotal * 0.02).toFixed(2) }}</p>
+          <p><strong>Delivery Fee:</strong> ₹120</p>
+          <p class="total"><strong>Total to Pay:</strong> ₹{{ (cartTotal * 1.07 +120).toFixed(2) }}</p>
+          <p><em>Note: The prices include all applicable taxes. The final total may vary slightly based on your shipping
+              address.</em></p>
+        </div>
+        <div class="button-group">
+          <button class="proceed-btn" @click="handleProceed" @click="updateCart" @click="proceedToCheckout">Proceed to
+            Pay</button>
+          <button class="cancel-btn" @click="showCheckoutPopup = false">Cancel</button>
+        </div>
+
+        <div v-if="isLoading" class="loading-spinner">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <p>Loading...</p>
+        </div>
+
+
+
+      </div>
+    </div>
+
+
+
+  </div>
+  <script>
+    const {
+      createApp
+    } = Vue;
+
+    const products = {
+      1: {
+        id: 1,
+        name: 'Dog Food, Pedigree Adult, 3Kg',
+        price: 2799
+      },
+      2: {
+        id: 2,
+        name: 'MeatUp Puppies, 5kg',
+        price: 3399
+      },
+      3: {
+        id: 3,
+        name: 'PurePet, 1.5Kg',
+        price: 1399
+      },
+      4: {
+        id: 4,
+        name: 'Drools Adult, 2Kg',
+        price: 2199
+      },
+      5: {
+        id: 5,
+        name: 'Pedigree Pro, 1.5Kg',
+        price: 1799
+      },
+      6: {
+        id: 6,
+        name: 'Chappi Adult, 1Kg',
+        price: 799
+      },
+      7: {
+        id: 7,
+        name: 'MeatUp Puppies, 3Kg',
+        price: 1999
+      },
+      8: {
+        id: 8,
+        name: 'RoyalCanin Mini, 1.5Kg',
+        price: 1399
+      },
+      9: {
+        id: 9,
+        name: 'RoyalCanin Beagle, 1.5Kg',
+        price: 1499
+      },
+      10: {
+        id: 10,
+        name: 'RoyalCanin Labrador, 1.5kg',
+        price: 1699
+      },
+      11: {
+        id: 11,
+        name: 'RoyalCanin Maxi, 2.5Kg',
+        price: 1899
+      },
+      12: {
+        id: 12,
+        name: 'RoyalCanin Retriever, 1.5Kg',
+        price: 1599
+      },
+      13: {
+        id: 13,
+        name: 'Fruit Mix Chirps, 1Kg',
+        price: 399
+      },
+      14: {
+        id: 14,
+        name: 'Parrot Food, 1kg',
+        price: 499
+      },
+      15: {
+        id: 15,
+        name: 'Cocktail FruitBlend , 1Kg',
+        price: 599
+      },
+      16: {
+        id: 16,
+        name: 'Premium Budgie Food Mix, 1kg',
+        price: 499
+      },
+      17: {
+        id: 17,
+        name: 'Sunflower Snack Bites, 1Kg',
+        price: 399
+      },
+      18: {
+        id: 18,
+        name: 'Budgies Food, 1kg',
+        price: 299
+      },
+      19: {
+        id: 19,
+        name: 'Sparrow . Finch . Pigeon, 1Kg',
+        price: 799
+      },
+      20: {
+        id: 20,
+        name: 'Cocktail & Lovebird Food, 1kg',
+        price: 799
+      },
+      21: {
+        id: 21,
+        name: 'Classic Patè',
+        price: 399
+      },
+      22: {
+        id: 22,
+        name: 'Me-O',
+        price: 699
+      },
+      23: {
+        id: 23,
+        name: 'Liberty',
+        price: 299
+      },
+      24: {
+        id: 24,
+        name: 'Meat Up',
+        price: 1799
+      },
+      25: {
+        id: 25,
+        name: 'Indoor Patè',
+        price: 499
+      },
+      26: {
+        id: 26,
+        name: 'Tiki Cat',
+        price: 799
+      },
+      27: {
+        id: 27,
+        name: 'Let\'s Bite',
+        price: 2299
+      },
+      28: {
+        id: 28,
+        name: 'Weruva Kitten',
+        price: 899
+      },
+      29: {
+        id: 29,
+        name: 'Patè',
+        price: 499
+      },
+      30: {
+        id: 30,
+        name: 'Prime Filets',
+        price: 449
+      },
+      31: {
+        id: 31,
+        name: 'Royal Canin',
+        price: 899
+      },
+      32: {
+        id: 32,
+        name: 'Bellotta',
+        price: 999
+      },
+      33: {
+        id: 33,
+        name: 'Tropical Fish Food',
+        price: 299
+      },
+      34: {
+        id: 34,
+        name: 'Color Enhancing Flakes',
+        price: 399
+      },
+      35: {
+        id: 35,
+        name: 'Freshwater Granules',
+        price: 499
+      },
+      36: {
+        id: 36,
+        name: 'Ragdoll, CAT',
+        price: 17999
+      },
+      37: {
+        id: 37,
+        name: 'Maine Coon, CAT',
+        price: 34999
+      },
+      38: {
+        id: 38,
+        name: 'British Shorthair, CAT',
+        price: 9999
+      },
+      39: {
+        id: 39,
+        name: 'Persian, CAT',
+        price: 44999
+      },
+      40: {
+        id: 40,
+        name: 'Exotic Shorthair, CAT',
+        price: 14999
+      },
+      41: {
+        id: 41,
+        name: 'American Shorthair, CAT',
+        price: 19999
+      },
+      42: {
+        id: 42,
+        name: 'Sphynx, CAT',
+        price: 22999
+      },
+      43: {
+        id: 43,
+        name: 'Oriental, CAT',
+        price: 30999
+      },
+      44: {
+        id: 44,
+        name: 'Bengal, CAT',
+        price: 8999
+      },
+      45: {
+        id: 45,
+        name: 'Scottish Fold, CAT',
+        price: 33999
+      },
+      46: {
+        id: 46,
+        name: 'Siberian Husky, DOG',
+        price: 65999
+      },
+      47: {
+        id: 47,
+        name: 'Beagle, DOG',
+        price: 21499
+      },
+      48: {
+        id: 48,
+        name: 'Great Dane, DOG',
+        price: 49999
+      },
+      49: {
+        id: 49,
+        name: 'Cane Corso, DOG',
+        price: 97199
+      },
+      50: {
+        id: 50,
+        name: 'German Shorthaired Pointer, DOG',
+        price: 45499
+      },
+      51: {
+        id: 51,
+        name: 'Rottweiler, DOG',
+        price: 61999
+      },
+      52: {
+        id: 52,
+        name: 'Miniature Schnauzer, DOG',
+        price: 35499
+      },
+      53: {
+        id: 53,
+        name: 'German Shepherd, DOG',
+        price: 35499
+      },
+      54: {
+        id: 54,
+        name: 'Labrador Retrievers, DOG',
+        price: 15499
+      },
+      55: {
+        id: 55,
+        name: 'Boxer, DOG',
+        price: 68499
+      },
+      56: {
+        id: 56,
+        name: 'Golden Retriever, DOG',
+        price: 30999
+      },
+      57: {
+        id: 57,
+        name: 'Cavalier King Charles Spaniel, DOG',
+        price: 35499
+      },
+      58: {
+        id: 58,
+        name: 'White-Capped Pionus, BIRD, Single',
+        price: 21999
+      },
+      59: {
+        id: 59,
+        name: 'African Grey Parrot, BIRD, Single',
+        price: 33999
+      },
+      60: {
+        id: 60,
+        name: 'Budgie, BIRD, Single',
+        price: 599
+      },
+      61: {
+        id: 61,
+        name: 'Cockatiel, BIRD, Single',
+        price: 1299
+      },
+      62: {
+        id: 62,
+        name: 'Conures, BIRD, Single',
+        price: 14999
+      },
+      63: {
+        id: 63,
+        name: 'Macaw Parrot, BIRD, Single',
+        price: 69999
+      },
+      64: {
+        id: 64,
+        name: 'Blood parrot, FISH',
+        price: 999
+      },
+      65: {
+        id: 65,
+        name: 'Flowerhorn, FISH',
+        price: 7499
+      },
+      66: {
+        id: 66,
+        name: 'Frontosa cichlid, FISH',
+        price: 8499
+      },
+
+      101: {
+        id: 101,
+        name: 'Golden Macaw, Exotic Bird',
+        price: 125000
+      },
+      102: {
+        id: 102,
+        name: 'Moluccan Eclectus, Exotic Bird',
+        price: 90000
+      },
+      103: {
+        id: 103,
+        name: ' Brazilian Rainbow Boa, Exotic Snake',
+        price: 102000
+      },
+      104: {
+        id: 104,
+        name: 'Abbotti Cockatoo, Exotic Bird',
+        price: 95000
+      },
+      105: {
+        id: 105,
+        name: 'Ocellaris Clownfish, Exotic Fish',
+        price: 23000
+      },
+
+      250: {
+        id: 250,
+        name: 'Bouncy Chew Ball, TOY',
+        price: 299
+      },
+      251: {
+        id: 251,
+        name: 'Washable Cotton Rope, TOY',
+        price: 499
+      },
+      252: {
+        id: 252,
+        name: 'Dog Rope (Combo of 7), TOY',
+        price: 299
+      },
+      253: {
+        id: 253,
+        name: 'Soft Latex Squeaky Chew Toy',
+        price: 299
+      },
+      254: {
+        id: 254,
+        name: 'Football Latex Squeaky, TOY',
+        price: 550
+      },
+      255: {
+        id: 255,
+        name: 'Latex Squeaky Sound Chew Toy',
+        price: 249
+      },
+      256: {
+        id: 256,
+        name: 'Chewing bone, TOY',
+        price: 249
+      },
+      257: {
+        id: 257,
+        name: 'Durable Rope Chewing Toys',
+        price: 299
+      },
+      258: {
+        id: 258,
+        name: '2in1 Combo of Sound Chew Toy',
+        price: 299
+      },
+      259: {
+        id: 259,
+        name: 'Latex Squeaky Sound Chew Toy',
+        price: 399
+      },
+      260: {
+        id: 260,
+        name: 'Squeaky Crocodile Toy with Squeaker',
+        price: 350
+      },
+      261: {
+        id: 261,
+        name: 'Dog Feeding Bowl, Medium (2 x 700ml)',
+        price: 699
+      },
+      262: {
+        id: 262,
+        name: 'Professional Animal Nail Cutter',
+        price: 399
+      },
+      263: {
+        id: 263,
+        name: 'Folding Dog Poop Scooper, 24 Inch',
+        price: 599
+      },
+      264: {
+        id: 264,
+        name: 'Pet Grooming Shedding Brush',
+        price: 349
+      },
+      265: {
+        id: 265,
+        name: 'Pet Grooming/Bathing & Massage Brushes',
+        price: 249
+      },
+      266: {
+        id: 266,
+        name: 'Pet Waste Potty Picker',
+        price: 299
+      },
+      267: {
+        id: 267,
+        name: 'Carprofen Tab., MEDI',
+        price: 799
+      },
+      268: {
+        id: 268,
+        name: 'Famotidine, MEDI',
+        price: 349
+      },
+      269: {
+        id: 269,
+        name: 'Furosemide Digest+, MEDI',
+        price: 1900
+      },
+      270: {
+        id: 270,
+        name: 'Prednisone Salmon Oil, MEDI',
+        price: 1249
+      },
+      271: {
+        id: 271,
+        name: 'Apoquel 50% Omega, MEDI',
+        price: 599
+      },
+      272: {
+        id: 272,
+        name: 'Enrofloxacin, MEDI',
+        price: 399
+      },
+      273: {
+        id: 273,
+        name: 'Himalaya FurGlow, MEDI',
+        price: 849
+      },
+      274: {
+        id: 274,
+        name: 'Gabapentin Tab., MEDI',
+        price: 249
+      },
+      275: {
+        id: 275,
+        name: 'Cephalexin Erina EP, MEDI',
+        price: 349
+      },
+      276: {
+        id: 276,
+        name: '6-inch Cat Mouse Chase, TOY',
+        price: 199
+      },
+      277: {
+        id: 277,
+        name: 'D&C PAWS Cat Toy',
+        price: 799
+      },
+      278: {
+        id: 278,
+        name: 'Tower Track Roller with Balls, TOY',
+        price: 249
+      },
+      279: {
+        id: 279,
+        name: 'Fun Plush Cat Rats, Car Mattress, TOY',
+        price: 349
+      },
+      280: {
+        id: 280,
+        name: 'BURAQ 360° Smart Self Roller Ball, TOY',
+        price: 649
+      },
+      281: {
+        id: 281,
+        name: 'SKY-TOUCH Interactive Smart Cat Ball, TOY',
+        price: 649
+      },
+      282: {
+        id: 282,
+        name: 'Buraq No Pull Cat Harness',
+        price: 299
+      },
+      283: {
+        id: 283,
+        name: '2 Pcs Cat Collar',
+        price: 199
+      },
+      284: {
+        id: 284,
+        name: 'Cat Tent House with Mat',
+        price: 649
+      },
+      285: {
+        id: 285,
+        name: 'Cute Pink Flower Cat Belt',
+        price: 149
+      },
+      286: {
+        id: 286,
+        name: '2-in-1 Reversible Cat Scratcher Pad',
+        price: 249
+      },
+      287: {
+        id: 287,
+        name: ' Pet Hair Remover Massage Tool',
+        price: 299
+      },
+      288: {
+        id: 288,
+        name: 'USB Charging Mini Aquarium Fish Tank',
+        price: 3399
+      },
+      289: {
+        id: 289,
+        name: '24 litres Aquarium Glass Tank Aquarium Set (9X9X18 Inches)',
+        price: 2349
+      },
+      290: {
+        id: 290,
+        name: '24 litres Aquarium Glass',
+        price: 799
+      },
+      291: {
+        id: 291,
+        name: 'Buraq Aquarium Filter, 4 in 1 High Power',
+        price: 499
+      },
+      292: {
+        id: 292,
+        name: 'Kingdom - Stylish Double Betta Fish Tank',
+        price: 1950
+      },
+      293: {
+        id: 293,
+        name: ' 360° Flexible Arm Light for Aquarium',
+        price: 200
+      },
+      294: {
+        id: 294,
+        name: 'Polished White Pebbles Glossy Stones-2Kg (2.5cm - 4cm)',
+        price: 749
+      },
+      295: {
+        id: 295,
+        name: 'Automatic Fish Feeder',
+        price: 449
+      },
+      296: {
+        id: 296,
+        name: 'Buraq Pets Plain, Aquarium',
+        price: 1849
+      },
+      297: {
+        id: 297,
+        name: ' Aquarium Fish Tank Hydroponics',
+        price: 499
+      },
+      298: {
+        id: 298,
+        name: 'N6 Multicolor Aquarium',
+        price: 749
+      },
+      299: {
+        id: 299,
+        name: ' Bird Bathing Box for Cage',
+        price: 299
+      },
+      300: {
+        id: 300,
+        name: 'Sage Square Cockatiel Bird Box',
+        price: 399
+      },
+      301: {
+        id: 301,
+        name: 'PETZOO Natural Wooden Swing Perch',
+        price: 249
+      },
+      302: {
+        id: 302,
+        name: 'Bird Parrot Wooden Feeder',
+        price: 199
+      },
+      303: {
+        id: 303,
+        name: 'Natural Wooden Parrot Bird Perch Stand',
+        price: 259
+      },
+      304: {
+        id: 304,
+        name: 'Jainsons Pet Products Bird Nest',
+        price: 149
+      }
+
+    };
+
+    createApp({
+      data() {
+        return {
+          cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+          showCheckoutPopup: false // This should be initialized as false
+        };
+      },
+      computed: {
+        cartItemCount() {
+          return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+        },
+        cartTotal() {
+          return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+      },
+      methods: {
+        updateQuantity(item, change) {
+          item.quantity += change;
+          if (item.quantity < 1) this.removeItem(item);
+          this.saveCart();
+        },
+        removeItem(item) {
+          this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+          this.saveCart();
+        },
+        saveCart() {
+          localStorage.setItem('petnirvana-cart', JSON.stringify(this.cartItems));
+        },
+        showPopup() {
+          console.log("Proceed to checkout clicked!"); // Ensure this method is called
+          this.showCheckoutPopup = true;
+        },
+        agreeToProceed() {
+          window.location.href = 'shipping.html';
+        },
+        handleProceed() {
+          // Show loading animation
+          this.isLoading = true;
+
+          // Simulate a delay for the loading spinner (you can adjust the time as needed)
+          setTimeout(() => {
+            // Redirect after loading animation
+            window.location.href = 'shipping.html'; // Use your desired URL here
+          }, 2000); // 2 seconds delay for loading animation (adjust as needed)
+        },
+        saveCartTotal() {
+          const total = this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          // Store the total in localStorage
+          localStorage.setItem('cartTotal', JSON.stringify(total));
+        },
+        saveCartItems() {
+          localStorage.setItem('petnirvana-cart', JSON.stringify(this.cartItems));
+        },
+
+        // Proceed to checkout
+        proceedToCheckout() {
+          this.saveCartItems(); // Save cart items before proceeding
+          // Proceed to checkout logic...
+        },
+
+        calculateCartTotal() {
+          const total = this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+          localStorage.setItem('cartTotal', JSON.stringify(total)); // Store total in localStorage
+        },
+        // Call this function when cart data is updated
+        updateCart() {
+          this.calculateCartTotal(); // Update the total when the cart changes
+        }
+      },
+
+      data() {
+        return {
+          cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+          showCheckoutPopup: false,
+          isLoading: false, // Track loading state
+        };
+      }
+    }).mount('#app');
+  </script>
+
+</body>
+
+</html>

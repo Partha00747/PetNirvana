@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Confirmation</title>
+  <link rel="stylesheet" href="ConfirmPayment.css" />
+</head>
+
+<body>
+  <video autoplay muted loop playsinline id="background-video">
+    <source src="./Video/vd11.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <header class="main-header">
+    <div class="logo">🐾 PetNirvana</div>
+    <nav>
+      <a href="./HomePage.html">Home</a>
+      <a href="./Cart.html">Cart</a>
+      <a href="./ContactUS.html">Contact</a>
+    </nav>
+  </header>
+  <div class="main-content">
+    <!-- partial:index.partial.html -->
+    <div class="order-container" style="position:relative; display:inline-block;">
+      <button class="order">
+
+        <span class="default">Confirm Order</span>
+
+
+        <span class="success">Order Placed<svg viewbox="0 0 12 10">
+            <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+          </svg></span>
+        <div class="box"></div>
+        <div class="truck">
+          <div class="back"></div>
+          <div class="front">
+            <div class="window"></div>
+          </div>
+          <div class="light top"></div>
+          <div class="light bottom"></div>
+        </div>
+        <div class="lines"></div>
+      </button>
+
+      <div id="timer-popup" style="display:none;">
+        <span id="timer-count">6</span> seconds...
+      </div>
+    </div>
+  </div>
+  <!-- partial -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script>
+    $(".order").click(function (e) {
+      let button = $(this);
+
+      if (!button.hasClass("animate")) {
+        button.addClass("animate");
+        setTimeout(() => {
+          button.removeClass("animate");
+        }, 10000);
+      }
+    });
+
+    const btn = document.querySelector('.order');
+    const popup = document.getElementById('timer-popup');
+    const timerCount = document.getElementById('timer-count');
+    let timerActive = false;
+
+    btn.addEventListener('click', function () {
+      if (timerActive) return; // Prevent multiple popups
+      let seconds = 6;
+      timerActive = true;
+      timerCount.textContent = seconds;
+      popup.style.display = 'block';
+      const interval = setInterval(() => {
+        seconds--;
+        timerCount.textContent = seconds;
+        if (seconds === 0) {
+          clearInterval(interval);
+          popup.style.display = 'none';
+          timerActive = false;
+        }
+      }, 1000);
+    });
+  </script>
+  <script>
+    // Slow down to half speed
+    document.getElementById("background-video").playbackRate = 0.8;
+
+
+    const button = document.querySelector('.order');
+
+    button.addEventListener('mousemove', function (e) {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      // Move the button toward the cursor, but not too much
+      button.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px) scale(1.05)`;
+    });
+
+    button.addEventListener('mouseleave', function () {
+      // Return to original position
+      button.style.transform = 'translate(0,0) scale(1)';
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <strong> Thank you for shopping with us!</strong><br> &copy; 2025 PetNirvana | Created by Partha ❤️
+  </footer>
+
+</body>
+<div id="cursor" class="cursor"></div>
+
+</html>

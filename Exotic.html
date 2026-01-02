@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exotic Pets - PetNirvana</title>
+    <link rel="stylesheet" href="Exotic.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h2>🐾 PetNirvana</h2>
+            <nav>
+                <a href="./HomePage.html">Home</a>
+                <a href="./NavigateFoods.html">Pet Food</a>
+                <a href="./Adopt.html">Adopt</a>
+                <a href="./Grooming.html">Grooming</a>
+                <a href="http://localhost/Pet/index.php">Account</a>
+                <a href="cart.html" class="cartIcon">🛒 <span class="cartCount">{{ cartItemCount }}</span></a>
+            </nav>
+        </header>
+
+        <main class="mainWrap">
+            <section class="exoticCard reveal" style="background-image: url('./Images/Exotic/Exo3.jpg');" onmouseenter="playSound('macaw')">
+                <div class="animalInfo">
+                    <h2>🦜 Golden Macaw </h2>
+                    <p>Rare bird with vibrant feathers. Only a few left!</p>
+                    <p class="saleBadge">
+                        <span style="color: #ff0000; font-weight: bold; font-size:1.3rem;">Limited Time Sale! 🔥</span><br>
+                        <span style="color: #ffffff; font-weight: bolder;">₹1,25,000</span>
+                    </p>
+                    <button class="addBtn" @click="addToCart(101)">Add to Cart</button>
+                </div>
+            </section>
+
+            <section class="exoticCard reveal" style="background-image: url('./Images/Exotic/Exo5.jpg');" onmouseenter="playSound('parrot')">
+                <div class="animalInfo">
+                    <h2>🦜 Moluccan Eclectus </h2>
+                    <p>Ability to mimic sounds and human speech.</p>
+                    <p class="saleBadge">
+                        <span style="color: #ff0000; font-size:1.3rem; font-weight: bold;">Flash Deal! 🔥 </span><br>
+                        <span style="color: #ffffff; font-weight: bolder;">₹90,000</span>
+                    </p>
+                    <button class="addBtn" @click="addToCart(102)">Add to Cart</button>
+                </div>
+            </section>
+
+            <section class="exoticCard reveal" style="background-image: url('./Images/Exotic/Exo15.jpg');" onmouseenter="playSound('snake')">
+                <div class="animalInfo">
+                    <h2>🐍 Brazilian Rainbow Boa</h2>
+                    <p>Elegant and rare unique snake in its own right!</p>
+                    <p class="saleBadge">
+                        <span style="color: #ff0000; font-size:1.3rem; font-weight: bold;"> Hot Offer! ⚡</span><br>
+                        <span style="color: #ffffff; font-weight: bolder;">₹1,02,000</span>
+                    </p>
+                    <button class="addBtn" @click="addToCart(103)">Add to Cart</button>
+                </div>
+            </section>
+
+            <section class="exoticCard reveal" style="background-image: url('./Images/Exotic/Exo13.jpg');" onmouseenter="playSound('cockatoo')">
+                <div class="animalInfo">
+                    <h2>🦜 Abbotti Cockatoo</h2>
+                    <p>One of the rarest and most threatened cockatoo.</p>
+                    <p class="saleBadge">
+                        <span style="color: #ff0000; font-size:1.3rem; font-weight: bold;">Limited Time Deal 🔥</span><br>
+                        <span style="color: #ffffff; font-weight: bolder;">₹95,000</span>
+                    </p>
+                    <button class="addBtn" @click="addToCart(104)">Add to Cart</button>
+                </div>
+            </section>
+
+            <section class="exoticCard reveal" style="background-image: url('./Images/Exotic/Exo20.jpg');" onmouseenter="playSound('macaw')">
+                <div class="animalInfo">
+                    <h2>🐠 Ocellaris Clownfish </h2>
+                    <p>Charming and unique member of the Amphiprion genus.</p>
+                    <p class="saleBadge">
+                        <span style="color: #ff0000; font-size:1.3rem; font-weight: bold;">PetNirvana’s Pride Pick ⚡</span><br>
+                        <span style="color: #ffffff; font-weight: bolder;">₹23,000</span>
+                    </p>
+                    <button class="addBtn" @click="addToCart(105)">Add to Cart</button>
+                </div>
+            </section>
+
+            <section class="upcomingSec reveal" id="upcomingSection">
+                <h2 class="secTitle" style="font-size: 2.5rem; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; color: #facc15; text-align: center; margin-bottom: 20px; animation: glowPulse 6s ease-in-out infinite;">
+                    ✨ Upcoming ✨
+                </h2>
+                <fieldset class="bouncyGal">
+                    <label style="--_img: url('./Images/Exotic/Exo7.jpg')">
+                        <input type="radio" name="images" value="Scarlet Parrot" checked>
+                    </label>
+                    <label style="--_img: url('./Images/Exotic/Exo14.jpg')">
+                        <input type="radio" name="images" value="Golden Tamarin">
+                    </label>
+                    <label style="--_img: url('./Images/Exotic/Exo11.jpg')">
+                        <input type="radio" name="images" value="Emerald Viper">
+                    </label>
+                    <label style="--_img: url('./Images/Exotic/Exo6.jpg')">
+                        <input type="radio" name="images" value="Rare Frog">
+                    </label>
+                </fieldset>
+                <div class="upcomingTxt">
+                    <p>🦜 Snowy Owl, 🐟 Suckermouth Catfish, 🐍 Emerald Vipers & more…</p>
+                    <div id="countdown">Arrives in: <span id="timeLeft">Loading...</span></div>
+                    <button class="notifyBtn" onclick="showEmailPopup()">🔔 Notify Me</button>
+                </div>
+            </section>
+
+            <div class="notifyPopup" id="emailPopup">
+                <div class="popupCont">
+                    <span class="closeBtn" onclick="closeEmailPopup()">&times;</span>
+                    <h3>Get Notified 📩</h3>
+                    <p>Enter your email to receive updates on rare exotic arrivals!</p>
+                    <form id="notifyForm">
+                        <input type="email" id="userEmail" name="email" placeholder="your@email.com" required>
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </form>
+                    <div id="notifyMsg" style="margin-top:12px;color:gold;display:none;"></div>
+                </div>
+            </div>
+
+            <footer>
+                <p>© 2025 Pet Nirvana. All rights reserved. | Created by Partha ❤️</p>
+            </footer>
+
+            <div id="chat-bubble">💬</div>
+            <div id="chat-box">
+                <div class="chat-header">Pet Assistant</div>
+                <div class="chat-messages"></div>
+                <input type="text" id="user-msg" placeholder="Type your message...">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const {
+            createApp
+        } = Vue;
+
+        const products = {
+            101: {
+                id: 101,
+                name: 'Golden Macaw, Exotic Bird',
+                price: 125000
+            },
+            102: {
+                id: 102,
+                name: 'Moluccan Eclectus, Exotic Bird',
+                price: 90000
+            },
+            103: {
+                id: 103,
+                name: ' Brazilian Rainbow Boa, Exotic Snake',
+                price: 102000
+            },
+            104: {
+                id: 104,
+                name: 'Abbotti Cockatoo, Exotic Bird',
+                price: 95000
+            },
+            105: {
+                id: 105,
+                name: 'Ocellaris Clownfish, Exotic Fish',
+                price: 23000
+            }
+        };
+
+        createApp({
+            data() {
+                return {
+                    cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+                    showCart: false
+                }
+            },
+            watch: {
+                cartItems: {
+                    handler(newVal) {
+                        localStorage.setItem('petnirvana-cart', JSON.stringify(newVal));
+                    },
+                    deep: true
+                }
+            },
+            computed: {
+                cartItemCount() {
+                    return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+                },
+                cartTotal() {
+                    return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                }
+            },
+            methods: {
+                addToCart(productId) {
+                    const existing = this.cartItems.find(item => item.id === productId);
+                    if (existing) {
+                        existing.quantity++;
+                    } else {
+                        this.cartItems.push({
+                            ...products[productId],
+                            quantity: 1
+                        });
+                    }
+                },
+                removeItem(item) {
+                    this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+                },
+                toggleCart() {
+                    this.showCart = !this.showCart;
+                }
+            }
+        }).mount('#app');
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const countdownDate = new Date('2025-06-01T00:00:00').getTime();
+
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const format = num => num < 10 ? `0${num}` : num;
+
+                const timeLeftElem = document.getElementById('timeLeft');
+                if (!timeLeftElem) return;
+
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    timeLeftElem.innerHTML = "ARRIVED!";
+                } else {
+                    timeLeftElem.innerHTML =
+                        `${format(days)}d ${format(hours)}h ${format(minutes)}m ${format(seconds)}s`;
+                }
+            }
+
+            updateCountdown();
+            const countdownInterval = setInterval(updateCountdown, 1000);
+        });
+
+
+
+        function showEmailPopup() {
+            document.getElementById('emailPopup').style.display = 'flex';
+        }
+
+
+        function closeEmailPopup() {
+            document.getElementById('emailPopup').style.display = 'none';
+        }
+
+        function submitEmail() {
+            const email = document.getElementById('userEmail').value;
+            if (email) {
+                alert('Thank you! We will notify you at ' + email);
+                closeEmailPopup();
+            }
+        }
+
+        document.getElementById('notifyForm').onsubmit = async function (e) {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const msgDiv = document.getElementById('notifyMsg');
+            try {
+                const res = await fetch('/api/newsletter', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email
+                    })
+                });
+                const data = await res.json();
+                msgDiv.style.display = 'block';
+                if (res.ok) {
+                    msgDiv.textContent = "Thank you! You'll be notified at " + email;
+                    this.reset();
+                } else {
+                    msgDiv.textContent = data.error || "Subscription failed. Try again.";
+                }
+            } catch (err) {
+                msgDiv.style.display = 'block';
+                msgDiv.textContent = "Error connecting to server.";
+            }
+        };
+
+
+        const style = document.createElement('style');
+        style.textContent = `
+    @keyframes glowPulse {
+        0% { text-shadow: 0 0 1px #ffffff, 0 0 0px #000000; transform: scale(1); }
+        50% { text-shadow: 0 0 1px #000000, 0 0 0px #000000; transform: scale(1.1); }
+        100% { text-shadow: 0 0 1px #ffffff, 0 0 0px #000000; transform: scale(1); }
+    }
+`;
+        document.head.appendChild(style);
+
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        reveal();
+
+
+        const chatBubble = document.getElementById('chat-bubble');
+        const chatBox = document.getElementById('chat-box');
+        const chatMessages = document.querySelector('.chat-messages');
+        const userMsgInput = document.getElementById('user-msg');
+
+        chatBubble.addEventListener('click', function () {
+            chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+            if (chatBox.style.display === 'flex') userMsgInput.focus();
+        });
+
+        userMsgInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                const userText = this.value.trim();
+                appendMessage(userText, 'user');
+
+                setTimeout(() => {
+                    const botResponse = getBotReply(userText);
+                    appendMessage(botResponse, 'bot');
+                }, 600);
+
+                this.value = '';
+            }
+        });
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${sender}`;
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotReply(input) {
+            const cleanInput = input.toLowerCase();
+            const responses = {
+                hello: "Hello! How can I assist you with exotic pets today? 🐍🦜",
+                hi: "Hi there! Ask me about rare pets or adoption processes!",
+                adopt: "Visit our adoption page or contact our specialists!",
+                price: "Prices vary by species. Which pet are you interested in?",
+                bye: "Goodbye! Feel free to return anytime! 🐾"
+
+            };
+
+            return responses[cleanInput] ||
+                "I'm PetNirvana AI. Ask me about exotic pets, pricing, or adoption!";
+        }
+    </script>
+</body>
+</html>

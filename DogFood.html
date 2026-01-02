@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNirvana - Dog Food</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="PetFood.css">
+  <style>
+    .cartIcon {
+      position: relative;
+      cursor: pointer;
+    }
+    .cartCount {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+    .cartDrop {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      min-width: 300px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header class="topBar">
+      <div class="brandMark">🐾 PetNirvana</div>
+      <ul class="navLinks">
+        <li><a href="./HomePage.html">Home</a></li>
+        <li class="navDrop">
+          <a href="#" class="dropBtn">Pet Food ▼</a>
+          <div class="dropMenu">
+            <a href="./DogFood.html">Dog Food</a>
+            <a href="./CatFood.html">Cat Food</a>
+            <a href="./FishFood.html">Fish Food</a>
+            <a href="./BirdFood.html">Bird Food</a>
+          </div>
+        </li>
+        <li><a href="./Toys.html">Accessories</a></li>
+        <li><a href="./ContactUS.html">Contact Us</a></li>
+        <li class="cartIcon">
+          <a href="./Cart.html" style="position: relative; display: inline-block;">
+            🛒 <span class="cartCount" style="position: absolute; top: -8px; right: -8px;">{{ cartItemCount }}</span>
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <div class="foodBanner">
+      <h2>DELICIOUS DOG FOODS</h2>
+    </div>
+
+    <section class="prodSec">
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood.png" alt="Dog Food 1">
+        <h3>Pedigree Adult</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 3Kg <br> ₹2799 </p>
+        <p>Delicious cheesy treats perfect for snack time.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(1)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood2.png" alt="Dog Food 2">
+        <h3>MeatUp Puppies</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 5Kg <br> ₹3399 </p>
+        <p>Crunchy and full of real chicken flavor.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(2)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood3.png" alt="Dog Food 3">
+        <h3>PurePet</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5 Kg <br> ₹1399 </p>
+        <p>Wholesome beef-packed bites for strong pups.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(3)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood4.png" alt="Dog Food 4">
+        <h3>Drools Adult</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 2Kg <br> ₹2199 </p>
+        <p>Fiber-rich vegetable snacks for healthy digestion.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(4)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood5.png" alt="Dog Food 5">
+        <h3>Pedigree Pro</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5Kg <br> ₹1799 </p>
+        <p>Rich in protein, perfect for active dogs.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(5)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood6.png" alt="Dog Food 6">
+        <h3>Chappi Adult</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1Kg <br> ₹799 </p>
+        <p>Lean turkey bits, ideal for diet-conscious pups.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(6)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood7.png" alt="Dog Food 7">
+        <h3>MeatUp Puppies</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 3Kg <br> ₹1999 </p>
+        <p>Omega-rich seafood formula for shiny coats.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(7)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood8.png" alt="Dog Food 8">
+        <h3>RoyalCanin Mini</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5Kg <br> ₹1399 </p>
+        <p>Milk-based crunchy bones loved by all breeds.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(8)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood9.png" alt="Dog Food 9">
+        <h3>RoyalCanin Beagle</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5Kg <br> ₹1499 </p>
+        <p>Power-packed bites for energetic dogs.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(9)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood14.png" alt="Dog Food 10">
+        <h3>RoyalCanin Labrador</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5Kg <br> ₹1699 </p>
+        <p>Soft and savory morsels with chicken gravy.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(10)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood11.png" alt="Dog Food 11">
+        <h3>RoyalCanin Maxi</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 2.5Kg <br> ₹1899 </p>
+        <p>Assorted flavors in one crunchy mix pack.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(11)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="prodCard">
+        <img src="Images/Dog Food/DogFood12.png" alt="Dog Food 12">
+        <h3>RoyalCanin Retriever</h3>
+        <p style="color: red; font-weight:bolder; margin: 5px 0;"> 1.5Kg <br> ₹1599 </p>
+        <p>Sweet and nutritious, loved by picky eaters.</p>
+        <div class="prodBtns">
+          <button>Buy Now</button>
+          <button @click="addToCart(12)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="pageNav">
+        <ul class="pageList">
+          <li><a href="#" class="pageNum active">1</a></li>
+          <li><a href="#" class="pageNum">2</a></li>
+          <li><a href="#" class="pageNum">3</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2025 PetNirvana | Made by Partha ❤️
+    </footer>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+    const products = {
+      1: { id: 1, name: 'Dog Food, Pedigree Adult, 3Kg', price: 2799 },
+      2: { id: 2, name: 'MeatUp Puppies, 5kg', price: 3399 },
+      3: { id: 3, name: 'PurePet, 1.5Kg', price: 1399 },
+      4: { id: 4, name: 'Drools Adult, 2Kg', price: 2199 },
+      5: { id: 5, name: 'Pedigree Pro, 1.5Kg', price: 1799 },
+      6: { id: 6, name: 'Chappi Adult, 1Kg', price: 799 },
+      7: { id: 7, name: 'MeatUp Puppies, 3Kg', price: 1999 },
+      8: { id: 8, name: 'RoyalCanin Mini, 1.5Kg', price: 1399 },
+      9: { id: 9, name: 'RoyalCanin Beagle, 1.5Kg', price: 1499 },
+      10: { id: 10, name: 'RoyalCanin Labrador, 1.5kg', price: 1699 },
+      11: { id: 11, name: 'RoyalCanin Maxi, 2.5Kg', price: 1899 },
+      12: { id: 12, name: 'RoyalCanin Retriever, 1.5Kg', price: 1599 }
+    };
+    createApp({
+      data() {
+        return {
+          cartItems: JSON.parse(localStorage.getItem('petnirvana-cart')) || [],
+          showCart: false
+        }
+      },
+      watch: {
+        cartItems: {
+          handler(newVal) {
+            localStorage.setItem('petnirvana-cart', JSON.stringify(newVal));
+          },
+          deep: true
+        }
+      },
+      computed: {
+        cartItemCount() {
+          return this.cartItems.reduce((sum, item) => sum + item.quantity, 0);
+        },
+        cartTotal() {
+          return this.cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+      },
+      methods: {
+        addToCart(productId) {
+          const existing = this.cartItems.find(item => item.id === productId);
+          if (existing) {
+            existing.quantity++;
+          } else {
+            this.cartItems.push({
+              ...products[productId],
+              quantity: 1
+            });
+          }
+        },
+        removeItem(item) {
+          this.cartItems = this.cartItems.filter(i => i.id !== item.id);
+        },
+        toggleCart() {
+          this.showCart = !this.showCart;
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

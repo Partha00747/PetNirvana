@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Medicines Blog</title>
+  <link rel="stylesheet" href="./dgmedi.css">
+</head>
+
+<body>
+  <header>
+    <h1>🐾 PetNirvana</h1>
+    <p><strong>Dog</strong> Medicines and Treatments</p>
+  </header>
+  <nav>
+    <a href="./HomePage.html">Home</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">Medicines <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./ctmedi.html">Cat Medicine</a>
+        <a href="./dgmedi.html">Dog Medicine</a>
+        <a href="./vaccineCat.html">Cat Vaccine</a>
+        <a href="./vaccine.html">Dog Vaccine</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Healthcare <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./FifthPage.html">Vet Doctor</a>
+        <a href="./Emergency.html">Emergency</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn">Services <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./toys.html">Toys</a>
+        <a href="./grooming.html">Grooming</a>
+        <a href="./adopt.html">Adopt Me</a>
+        <a href="./petsale.html">Pet Sale</a>
+
+      </div>
+    </div>
+    <a href="./WhyUs.html">About Us</a>
+  </nav>
+
+  <div class="container">
+    <div class="category">
+      <h2>Tick Medicines</h2>
+      <div class="medicine" data-vote="90" data-buyers="1240">
+        <img src="./Medicines/Md01.jpg" alt="NexGard">
+        <div class="medicine-info">
+          <h3>NexGard</h3>
+          <p><strong>Used For:</strong> Treating and preventing flea and tick infestations.</p>
+          <p><strong>Helps With:</strong> Kills adult fleas and is indicated for the treatment and prevention of flea
+            infestations, and the treatment and control of tick infestations.</p>
+          <p><strong>Course Duration:</strong> One chewable tablet per month.</p>
+          <p><strong>Additional Info:</strong> Can be administered without food. Generally safe, but consult a vet if
+            your dog has a history of seizures.</p>
+          <p class="rating">Pet Owner Rating: ★★★★☆ (4.5/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 90%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">1240 customers bought this</p>
+        </div>
+      </div>
+
+      <div class="medicine" data-vote="92" data-buyers="1100">
+        <img src="./Medicines/Md02.jpg" alt="Bravecto">
+        <div class="medicine-info">
+          <h3>Bravecto</h3>
+          <p><strong>Used For:</strong> Long-lasting treatment and prevention of flea and tick infestations.</p>
+          <p><strong>Helps With:</strong> Kills fleas and ticks (including black-legged tick, American dog tick, brown
+            dog tick, and lone star tick).</p>
+          <p><strong>Course Duration:</strong> One chewable tablet every 12 weeks (8 weeks for lone star tick).</p>
+          <p><strong>Additional Info:</strong> Fast-acting; starts killing fleas within 2 hours and ticks within 12
+            hours. Approved for use in pregnant, breeding, and lactating dogs.</p>
+          <p class="rating">Pet Owner Rating: ★★★★★ (4.8/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 92%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">1100 customers bought this</p>
+        </div>
+      </div>
+
+      <div class="medicine" data-vote="89" data-buyers="980">
+        <img src="./Medicines/Md03.jpg" alt="Simparica Trio">
+        <div class="medicine-info">
+          <h3>Simparica Trio</h3>
+          <p><strong>Used For:</strong> Treating and preventing flea, tick, and internal parasite infestations.</p>
+          <p><strong>Helps With:</strong> Kills five types of ticks, fleas, prevents heartworm, and treats hookworms and
+            roundworms.</p>
+          <p><strong>Course Duration:</strong> One chewable tablet per month.</p>
+          <p><strong>Additional Info:</strong> Broadest spectrum protection in one chew. Starts killing fleas and ticks
+            within 12 hours.</p>
+          <p class="rating">Pet Owner Rating: ★★★★★ (4.7/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 89%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">980 customers bought this</p>
+        </div>
+      </div>
+
+      <div class="medicine" data-vote="87" data-buyers="870">
+        <img src="./Medicines/Md04.jpg" alt="Frontline Plus">
+        <div class="medicine-info">
+          <h3>Frontline Plus</h3>
+          <p><strong>Used For:</strong> Topical treatment for fleas and ticks.</p>
+          <p><strong>Helps With:</strong> Kills fleas, ticks, and chewing lice. Also breaks the flea life cycle by
+            killing eggs and larvae.</p>
+          <p><strong>Course Duration:</strong> Apply topically once a month.</p>
+          <p><strong>Additional Info:</strong> Waterproof and easy to apply. Suitable for dogs and puppies over 8 weeks
+            old.</p>
+          <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 87%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">870 customers bought this</p>
+        </div>
+      </div>
+
+
+
+      <div class="category">
+        <h2>Digestive Support</h2>
+        <div class="medicine" data-vote="88" data-buyers="980">
+          <img src="./Medicines/Md05.jpeg" alt="Pacho Pet">
+          <div class="medicine-info">
+            <h3>Pacho Pet Digestive Stimulant</h3>
+            <p><strong>Used For:</strong> Relieving indigestion, vomiting, diarrhea, and stomach problems in dogs and
+              cats.</p>
+            <p><strong>Helps With:</strong> Improves secretion of digestive enzymes, eliminates internal parasites,
+              relieves colic, flatulence, and gastrointestinal diseases.</p>
+            <p><strong>Course Duration:</strong> Dosage varies by breed and size; typically given twice daily as per vet
+              advice.</p>
+            <p><strong>Additional Info:</strong> Ayurvedic formula, promotes growth of good bacteria, suitable for
+              diabetic dogs, and supports overall gastrointestinal health.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 88%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">980 customers bought this</p>
+          </div>
+        </div>
+
+        <div class="medicine" data-vote="87" data-buyers="920">
+          <img src="./Medicines/Md06.jpg" alt="Zesty Paws Probiotic Chews">
+          <div class="medicine-info">
+            <h3>Zesty Paws Probiotic Chews</h3>
+            <p><strong>Used For:</strong> Supporting digestive health, especially during dietary transitions and mild
+              digestive upsets.</p>
+            <p><strong>Helps With:</strong> Contains pumpkin for fiber, Bacillus subtilis probiotics for gut health, and
+              prebiotics for stool normalization.</p>
+            <p><strong>Course Duration:</strong> Given daily as a treat or supplement, as directed on the package or by
+              a veterinarian.</p>
+            <p><strong>Additional Info:</strong> Food-based, highly palatable, suitable for ongoing maintenance and mild
+              digestive irregularities.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.3/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 87%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">920 customers bought this</p>
+          </div>
+        </div>
+
+        <div class="medicine" data-vote="89" data-buyers="1050">
+          <img src="./Medicines/Md07.jpg" alt="PetStrong Gut Health Sachet">
+          <div class="medicine-info">
+            <h3>PetStrong Gut Health Sachet</h3>
+            <p><strong>Used For:</strong> Improving digestion, boosting immunity, and promoting overall gut health in
+              dogs and cats.</p>
+            <p><strong>Helps With:</strong> Advanced probiotic and prebiotic formula with colostrum, supports digestion,
+              reduces bloating, and enhances vitality.</p>
+            <p><strong>Course Duration:</strong> One sachet per day, or as directed by your veterinarian.</p>
+            <p><strong>Additional Info:</strong> Grain-free, non-GMO, hypoallergenic, and suitable for pets with food
+              sensitivities.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.5/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 89%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">1050 customers bought this</p>
+          </div>
+        </div>
+
+        <div class="category">
+          <h2>Allergy / Itch Control </h2>
+          <div class="medicine" data-vote="91" data-buyers="1310">
+            <img src="./Medicines/Md08.jpg" alt="Apoquel">
+            <div class="medicine-info">
+              <h3>Apoquel</h3>
+              <p><strong>Used For:</strong> Fast relief from allergic itch and inflammation.</p>
+              <p><strong>Helps With:</strong> Targets and inhibits the itch and inflammation pathway, providing relief
+                from atopic dermatitis and other allergies.</p>
+              <p><strong>Course Duration:</strong> Typically twice daily for up to 14 days, then once daily for
+                maintenance.</p>
+              <p><strong>Additional Info:</strong> Starts working within 4 hours, safe for long-term use in most adult
+                dogs. Not recommended for dogs with parasitic skin infestations or certain cancers.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.6/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 91%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">1310 customers bought this</p>
+            </div>
+          </div>
+
+          <div class="medicine" data-vote="89" data-buyers="1200">
+            <img src="./Medicines/Md09.jpeg" alt="Cytopoint">
+            <div class="medicine-info">
+              <h3>Cytopoint</h3>
+              <p><strong>Used For:</strong> Long-lasting relief from allergic itch in dogs.</p>
+              <p><strong>Helps With:</strong> Monoclonal antibody injection that targets itch signals, effective for
+                canine atopic dermatitis and other allergies.</p>
+              <p><strong>Course Duration:</strong> One injection lasts 4–8 weeks, administered at the vet's office.</p>
+              <p><strong>Additional Info:</strong> Works within 1–2 days, well-tolerated, and can be used in dogs with
+                underlying health conditions.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.5/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 89%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">1200 customers bought this</p>
+            </div>
+          </div>
+
+          <div class="medicine" data-vote="87" data-buyers="1120">
+            <img src="./Medicines/Md10.jpeg" alt="Temaril-P">
+            <div class="medicine-info">
+              <h3>Temaril-P</h3>
+              <p><strong>Used For:</strong> Relief from itching and inflammation due to allergies.</p>
+              <p><strong>Helps With:</strong> Combines an antihistamine (trimeprazine) and a steroid (prednisolone) to
+                control severe itching and allergic reactions.</p>
+              <p><strong>Course Duration:</strong> Dosage and duration as prescribed by your veterinarian.</p>
+              <p><strong>Additional Info:</strong> Effective for seasonal and flea allergies; some steroid-related side
+                effects possible with long-term use.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 87%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">1120 customers bought this</p>
+            </div>
+          </div>
+
+          <div class="medicine" data-vote="85" data-buyers="950">
+            <img src="./Medicines/Md11.jpeg" alt="Benadryl">
+            <div class="medicine-info">
+              <h3>Benadryl (Diphenhydramine)</h3>
+              <p><strong>Used For:</strong> Over-the-counter relief of mild allergy symptoms and itching.</p>
+              <p><strong>Helps With:</strong> Blocks histamine to reduce itching, swelling, and mild allergic reactions.
+              </p>
+              <p><strong>Course Duration:</strong> As directed by your veterinarian, typically given up to three times
+                daily.</p>
+              <p><strong>Additional Info:</strong> Generally safe for mild symptoms; may cause drowsiness. Not as
+                effective for severe allergies.</p>
+              <p class="rating">Pet Owner Rating: ★★★☆☆ (4.0/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 85%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">950 customers bought this</p>
+            </div>
+          </div>
+          <div class="category">
+
+            <h2>Dental Care </h2>
+            <div class="medicine" data-vote="92" data-buyers="1370">
+              <img src="./Medicines/Md12.jpeg" alt="Petsmile Professional Pet Toothpaste">
+              <div class="medicine-info">
+                <h3>Petsmile Professional Pet Toothpaste</h3>
+                <p><strong>Used For:</strong> Cleaning teeth, reducing tartar and plaque buildup, and freshening breath.
+                </p>
+                <p><strong>Helps With:</strong> Dissolves plaque and bacteria film, reduces the risk of periodontal
+                  disease, and improves gum health.</p>
+                <p><strong>Course Duration:</strong> Use 2–3 times per week, or as recommended by your veterinarian.</p>
+                <p><strong>Additional Info:</strong> Only toothpaste approved by the Veterinary Oral Health Council
+                  (VOHC). Can be used without a toothbrush. Vegan, cruelty-free, and available in flavors dogs love.</p>
+                <p class="rating">Pet Owner Rating: ★★★★★ (4.8/5)</p>
+                <div class="prescription-bar">
+                  <div class="prescription-fill" style="width: 92%;"></div>
+                </div>
+                <div class="vote-buttons">
+                  <button class="like" onclick="vote(this, true)">👍 Like</button>
+                  <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                </div>
+                <p class="buyers-count">1370 customers bought this</p>
+              </div>
+            </div>
+
+            <div class="medicine" data-vote="90" data-buyers="1280">
+              <img src="./Medicines/Md13.jpeg" alt="Virbac CET Enzymatic Toothpaste">
+              <div class="medicine-info">
+                <h3>Virbac CET Enzymatic Toothpaste</h3>
+                <p><strong>Used For:</strong> Daily brushing to remove plaque and prevent tartar buildup in dogs and
+                  cats.</p>
+                <p><strong>Helps With:</strong> Dual enzyme formula targets bacteria and breaks down plaque, improving
+                  oral hygiene and reducing bad breath.</p>
+                <p><strong>Course Duration:</strong> Use daily with a dog toothbrush or finger brush for best results.
+                </p>
+                <p><strong>Additional Info:</strong> Available in five flavors. Safe if swallowed. Trusted by
+                  veterinarians and does not contain foaming agents or fluoride.</p>
+                <p class="rating">Pet Owner Rating: ★★★★☆ (4.6/5)</p>
+                <div class="prescription-bar">
+                  <div class="prescription-fill" style="width: 90%;"></div>
+                </div>
+                <div class="vote-buttons">
+                  <button class="like" onclick="vote(this, true)">👍 Like</button>
+                  <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                </div>
+                <p class="buyers-count">1280 customers bought this</p>
+              </div>
+            </div>
+
+            <div class="category">
+              <h2>Chronic Condition Medicines</h2>
+              <div class="medicine" data-vote="88" data-buyers="1100">
+                <img src="./Medicines/Md14.jpeg" alt="Prednisone">
+                <div class="medicine-info">
+                  <h3>Prednisone</h3>
+                  <p><strong>Used For:</strong> Managing chronic inflammatory conditions and autoimmune diseases.</p>
+                  <p><strong>Helps With:</strong> Acts as an anti-inflammatory and immunosuppressant, commonly
+                    prescribed for allergies, arthritis, and certain immune-mediated disorders.</p>
+                  <p><strong>Course Duration:</strong> Dosage and duration vary based on condition; always follow your
+                    veterinarian’s guidance.</p>
+                  <p><strong>Additional Info:</strong> Should not be stopped abruptly; long-term use may require
+                    monitoring for side effects such as increased thirst, urination, or appetite.</p>
+                  <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+                  <div class="prescription-bar">
+                    <div class="prescription-fill" style="width: 88%;"></div>
+                  </div>
+                  <div class="vote-buttons">
+                    <button class="like" onclick="vote(this, true)">👍 Like</button>
+                    <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                  </div>
+                  <p class="buyers-count">1100 customers bought this</p>
+                </div>
+              </div>
+
+              <div class="medicine" data-vote="95" data-buyers="950">
+                <img src="./Medicines/Md15.jpeg" alt="Hydrogen Peroxide 3%">
+                <div class="medicine-info">
+                  <h3>Hydrogen Peroxide 3%</h3>
+                  <p><strong>Used For:</strong> Emergency induction of vomiting in cases of poisoning (emetic agent).
+                  </p>
+                  <p><strong>Helps With:</strong> Used to induce vomiting when a dog has ingested certain toxins, under
+                    veterinary guidance.</p>
+                  <p><strong>Course Duration:</strong> Given as a single dose in emergencies; dosing must be as per
+                    veterinarian instructions.</p>
+                  <p><strong>Additional Info:</strong> Only use when directed by a veterinarian or poison control. Not
+                    all toxins are safe to treat this way.</p>
+                  <p class="rating">Pet Owner Rating: ★★★★★ (4.8/5)</p>
+                  <div class="prescription-bar">
+                    <div class="prescription-fill" style="width: 95%;"></div>
+                  </div>
+                  <div class="vote-buttons">
+                    <button class="like" onclick="vote(this, true)">👍 Like</button>
+                    <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                  </div>
+                  <p class="buyers-count">950 customers bought this</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <script>
+            function vote(button, isLike) {
+              const medicine = button.closest('.medicine');
+              const fill = medicine.querySelector('.prescription-fill');
+              let percent = parseInt(fill.style.width);
+              if (isLike) {
+                percent = Math.min(100, percent + 5);
+              } else {
+                percent = Math.max(0, percent - 5);
+              }
+              fill.style.width = percent + '%';
+              fill.style.backgroundColor = percent >= 50 ? '#27ae60' : '#e74c3c';
+            }
+          </script>
+          <script>
+            document.addEventListener("DOMContentLoaded", function () {
+              const dropdowns = document.querySelectorAll(".dropdown");
+
+              dropdowns.forEach((dropdown) => {
+                const button = dropdown.querySelector(".dropbtn");
+                const icon = dropdown.querySelector(".toggle-icon");
+
+                button.addEventListener("click", function (e) {
+                  e.preventDefault();
+
+                  dropdowns.forEach(d => {
+                    if (d !== dropdown) {
+                      d.classList.remove("open");
+                      d.querySelector(".toggle-icon").textContent = "+";
+                    }
+                  });
+
+                  dropdown.classList.toggle("open");
+                  icon.textContent = dropdown.classList.contains("open") ? "−" : "+";
+                });
+              });
+
+              window.addEventListener("click", function (e) {
+                dropdowns.forEach(dropdown => {
+                  if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove("open");
+                    dropdown.querySelector(".toggle-icon").textContent = "+";
+                  }
+                });
+              });
+            });
+          </script>
+
+</body>
+
+</html>

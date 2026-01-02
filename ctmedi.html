@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Medicines Blog</title>
+  <link rel="stylesheet" href="./ctmedi.css">
+</head>
+
+<body>
+  <header>
+    <h1>🐾 PetNirvana</h1>
+    <p><strong>Cat</strong> Medicines and Treatments</p>
+  </header>
+  <nav>
+    <a href="./HomePage.html">Home</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">Medicines <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./ctmedi.html">Cat Medicine</a>
+        <a href="./dgmedi.html">Dog Medicine</a>
+        <a href="./vaccineCat.html">Cat Vaccine</a>
+        <a href="./vaccine.html">Dog Vaccine</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Healthcare <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./FifthPage.html">Vet Doctor</a>
+        <a href="./Emergency.html">Emergency</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn">Services <span class="toggle-icon">+</span></button>
+      <div class="dropdown-content">
+        <a href="./toys.html">Toys</a>
+        <a href="./grooming.html">Grooming</a>
+        <a href="./adopt.html">Adopt Me</a>
+        <a href="./petsale.html">Pet Sale</a>
+
+      </div>
+    </div>
+    <a href="./WhyUs.html">About Us</a>
+  </nav>
+
+
+  <div class="container">
+    <div class="category">
+      <h2>Parasite Control</h2>
+      <div class="medicine" data-vote="85" data-buyers="980">
+        <img src="./Medicines/Med01.jpeg" alt="Revolution Plus">
+        <div class="medicine-info">
+          <h3>Revolution Plus</h3>
+          <p><strong>Used For:</strong> Broad-spectrum parasite prevention in cats.</p>
+          <p><strong>Helps With:</strong> Kills fleas, ticks, ear mites, roundworms, and hookworms.</p>
+          <p><strong>Course Duration:</strong> Apply topically once a month.</p>
+          <p><strong>Additional Info:</strong> Water-resistant and safe for kittens from 8 weeks of age.</p>
+          <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 85%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">980 customers bought this</p>
+        </div>
+      </div>
+
+      <div class="medicine" data-vote="88" data-buyers="1120">
+        <img src="./Medicines/Med02.jpeg" alt="Advantage II">
+        <div class="medicine-info">
+          <h3>Advantage II</h3>
+          <p><strong>Used For:</strong> Flea prevention and treatment for cats.</p>
+          <p><strong>Helps With:</strong> Kills adult fleas, flea larvae, and flea eggs.</p>
+          <p><strong>Course Duration:</strong> Apply topically once every 4 weeks.</p>
+          <p><strong>Additional Info:</strong> Fragrance-free, waterproof, and starts working within 12 hours.</p>
+          <p class="rating">Pet Owner Rating: ★★★★☆ (4.6/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 88%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">1120 customers bought this</p>
+        </div>
+      </div>
+
+      <div class="medicine" data-vote="82" data-buyers="750">
+        <img src="./Medicines/Med03.jpeg" alt="Profender">
+        <div class="medicine-info">
+          <h3>Profender</h3>
+          <p><strong>Used For:</strong> Deworming treatment for cats.</p>
+          <p><strong>Helps With:</strong> Eliminates roundworms, hookworms, and tapeworms.</p>
+          <p><strong>Course Duration:</strong> Single topical application as prescribed.</p>
+          <p><strong>Additional Info:</strong> No need for oral dosing; suitable for cats over 8 weeks old and 0.5 kg.
+          </p>
+          <p class="rating">Pet Owner Rating: ★★★★☆ (4.2/5)</p>
+          <div class="prescription-bar">
+            <div class="prescription-fill" style="width: 82%;"></div>
+          </div>
+          <div class="vote-buttons">
+            <button class="like" onclick="vote(this, true)">👍 Like</button>
+            <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+          </div>
+          <p class="buyers-count">750 customers bought this</p>
+        </div>
+      </div>
+
+
+
+
+      <div class="category">
+        <h2>Eye & Ear Medications</h2>
+        <div class="medicine" data-vote="87" data-buyers="910">
+          <img src="./Medicines/Med04.jpg" alt="Cat Aid Eye Drops">
+          <div class="medicine-info">
+            <h3>Cat Aid Eye Drops</h3>
+            <p><strong>Used For:</strong> Treating and preventing various eye disorders in cats, including cataract
+              prevention.</p>
+            <p><strong>Helps With:</strong> Improves eyesight, prevents lenticular opacity, and supports overall ocular
+              health.</p>
+            <p><strong>Course Duration:</strong> 1–2 drops in the affected eye(s) every 3–4 hours, or as directed by a
+              veterinarian.</p>
+            <p><strong>Additional Info:</strong> For external use only. Common side effects include mild irritation or
+              burning at the application site. Consult a vet if symptoms persist.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 87%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">910 customers bought this</p>
+          </div>
+        </div>
+
+        <div class="medicine" data-vote="85" data-buyers="800">
+          <img src="./Medicines/Med05.jpeg" alt="Corise Opthocare KT Eye Drops">
+          <div class="medicine-info">
+            <h3>Corise Opthocare KT Eye Drops</h3>
+            <p><strong>Used For:</strong> Treating bacterial eye infections and inflammation in cats.</p>
+            <p><strong>Helps With:</strong> Combines Moxifloxacin (antibiotic) and Ketorolac (anti-inflammatory) to
+              clear infections and reduce redness or swelling.</p>
+            <p><strong>Course Duration:</strong> As prescribed by your veterinarian, typically a few drops daily for 5–7
+              days.</p>
+            <p><strong>Additional Info:</strong> Do not use human eye drops for cats. Always consult your vet before use
+              to ensure safety and effectiveness.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.3/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 85%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">800 customers bought this</p>
+          </div>
+        </div>
+
+        <div class="medicine" data-vote="89" data-buyers="1050">
+          <img src="./Medicines/Med06.jpeg" alt="Otodex Ear Drops">
+          <div class="medicine-info">
+            <h3>Otodex Ear Drops</h3>
+            <p><strong>Used For:</strong> Treating ear mite infestations and soothing ear irritation in cats.</p>
+            <p><strong>Helps With:</strong> Relieves itching, reduces inflammation, and treats infections caused by
+              mites and bacteria.</p>
+            <p><strong>Course Duration:</strong> Apply as directed by your veterinarian, usually daily for 7–10 days.
+            </p>
+            <p><strong>Additional Info:</strong> Clean ears before application. Suitable for cats with sensitive ears.
+              Monitor for improvement and consult your vet if symptoms persist.</p>
+            <p class="rating">Pet Owner Rating: ★★★★☆ (4.5/5)</p>
+            <div class="prescription-bar">
+              <div class="prescription-fill" style="width: 89%;"></div>
+            </div>
+            <div class="vote-buttons">
+              <button class="like" onclick="vote(this, true)">👍 Like</button>
+              <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+            </div>
+            <p class="buyers-count">1050 customers bought this</p>
+          </div>
+        </div>
+
+
+        <div class="category">
+          <h2>Skin & Coat Medications </h2>
+          <div class="medicine" data-vote="88" data-buyers="1100">
+            <img src="./Medicines/Med07.jpeg" alt="Himalaya Erina EP Pet Shampoo">
+            <div class="medicine-info">
+              <h3>Himalaya Erina EP Pet Shampoo</h3>
+              <p><strong>Used For:</strong> Controlling ectoparasites like ticks, fleas, and lice in cats.</p>
+              <p><strong>Helps With:</strong> Cleanses the skin and coat, prevents skin infections, and soothes itching
+                caused by external parasites.</p>
+              <p><strong>Course Duration:</strong> Use as a regular shampoo bath, typically once a week or as directed
+                by your veterinarian.</p>
+              <p><strong>Additional Info:</strong> Contains natural ingredients, is gentle on sensitive skin, and
+                provides anti-microbial and anti-fungal benefits.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 88%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">1100 customers bought this</p>
+            </div>
+          </div>
+
+          <div class="medicine" data-vote="91" data-buyers="1250">
+            <img src="./Medicines/Med08.jpeg" alt="Bayer Elanco Advocate Spot On">
+            <div class="medicine-info">
+              <h3>Bayer Elanco Advocate Spot On</h3>
+              <p><strong>Used For:</strong> Prevention and control of fleas, ticks, and other parasites in cats.</p>
+              <p><strong>Helps With:</strong> Kills fleas on cats, prevents reinfestation, and controls lice and mites
+                that can cause skin problems.</p>
+              <p><strong>Course Duration:</strong> Apply topically once a month or as directed by your veterinarian.</p>
+              <p><strong>Additional Info:</strong> Easy to apply, long-lasting protection, and suitable for cats with
+                sensitive skin.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.6/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 91%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">1250 customers bought this</p>
+            </div>
+          </div>
+
+          <div class="medicine" data-vote="86" data-buyers="980">
+            <img src="./Medicines/Med09.jpg" alt="Frontline Plus Spot On for Cats">
+            <div class="medicine-info">
+              <h3>Frontline Plus Spot On for Cats</h3>
+              <p><strong>Used For:</strong> Trusted remedy for getting rid of fleas and ticks on cats.</p>
+              <p><strong>Helps With:</strong> Eliminates fleas, ticks, and lice, and prevents skin irritation and
+                allergic reactions caused by bites.</p>
+              <p><strong>Course Duration:</strong> Apply topically once a month or as prescribed by your veterinarian.
+              </p>
+              <p><strong>Additional Info:</strong> Fast-acting, waterproof, and provides month-long protection for your
+                cat’s skin and coat health.</p>
+              <p class="rating">Pet Owner Rating: ★★★★☆ (4.3/5)</p>
+              <div class="prescription-bar">
+                <div class="prescription-fill" style="width: 86%;"></div>
+              </div>
+              <div class="vote-buttons">
+                <button class="like" onclick="vote(this, true)">👍 Like</button>
+                <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+              </div>
+              <p class="buyers-count">980 customers bought this</p>
+            </div>
+          </div>
+          <div class="category">
+
+            <h2>Chronic Disease Medications </h2>
+            <div class="medicine" data-vote="92" data-buyers="1320">
+              <img src="./Medicines/Med10.jpg" alt="Semintra">
+              <div class="medicine-info">
+                <h3>Semintra</h3>
+                <p><strong>Used For:</strong> Managing chronic kidney disease (CKD) in cats.</p>
+                <p><strong>Helps With:</strong> Reduces protein loss in urine and supports kidney function in cats with
+                  CKD.</p>
+                <p><strong>Course Duration:</strong> Oral solution given once daily, as prescribed by your veterinarian.
+                </p>
+                <p><strong>Additional Info:</strong> Well-tolerated by most cats; regular monitoring of kidney values is
+                  recommended.</p>
+                <p class="rating">Pet Owner Rating: ★★★★☆ (4.6/5)</p>
+                <div class="prescription-bar">
+                  <div class="prescription-fill" style="width: 92%;"></div>
+                </div>
+                <div class="vote-buttons">
+                  <button class="like" onclick="vote(this, true)">👍 Like</button>
+                  <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                </div>
+                <p class="buyers-count">1320 customers bought this</p>
+              </div>
+            </div>
+
+            <div class="medicine" data-vote="89" data-buyers="1175">
+              <img src="./Medicines/Med11.jpeg" alt="Felimazole">
+              <div class="medicine-info">
+                <h3>Felimazole</h3>
+                <p><strong>Used For:</strong> Treating hyperthyroidism in cats.</p>
+                <p><strong>Helps With:</strong> Controls overactive thyroid gland, reducing symptoms like weight loss,
+                  increased appetite, and hyperactivity.</p>
+                <p><strong>Course Duration:</strong> Oral tablet given once or twice daily, as directed by your
+                  veterinarian.</p>
+                <p><strong>Additional Info:</strong> Routine blood monitoring is necessary to ensure proper thyroid
+                  levels and adjust dosage.</p>
+                <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+                <div class="prescription-bar">
+                  <div class="prescription-fill" style="width: 89%;"></div>
+                </div>
+                <div class="vote-buttons">
+                  <button class="like" onclick="vote(this, true)">👍 Like</button>
+                  <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                </div>
+                <p class="buyers-count">1175 customers bought this</p>
+              </div>
+            </div>
+
+            <div class="medicine" data-vote="87" data-buyers="1040">
+              <img src="./Medicines/Med12.jpeg" alt="Onsior">
+              <div class="medicine-info">
+                <h3>Onsior</h3>
+                <p><strong>Used For:</strong> Managing chronic pain and inflammation, especially from osteoarthritis, in
+                  cats.</p>
+                <p><strong>Helps With:</strong> Provides relief from pain and improves mobility in cats with chronic
+                  joint diseases.</p>
+                <p><strong>Course Duration:</strong> Oral tablet, typically given once daily as prescribed by your
+                  veterinarian.</p>
+                <p><strong>Additional Info:</strong> Should be used under veterinary guidance; monitor for
+                  gastrointestinal or kidney side effects.</p>
+                <p class="rating">Pet Owner Rating: ★★★★☆ (4.3/5)</p>
+                <div class="prescription-bar">
+                  <div class="prescription-fill" style="width: 87%;"></div>
+                </div>
+                <div class="vote-buttons">
+                  <button class="like" onclick="vote(this, true)">👍 Like</button>
+                  <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                </div>
+                <p class="buyers-count">1040 customers bought this</p>
+              </div>
+            </div>
+
+
+            <div class="category">
+              <h2>Gastrointestinal Medications</h2>
+              <div class="medicine" data-vote="89" data-buyers="1180">
+                <img src="./Medicines/Med13.jpg" alt="Pro-Kolin Advanced">
+                <div class="medicine-info">
+                  <h3>Pro-Kolin Advanced</h3>
+                  <p><strong>Used For:</strong> Managing acute and chronic digestive upsets in cats.</p>
+                  <p><strong>Helps With:</strong> Supports gut health, restores normal intestinal function, and helps
+                    manage diarrhea and gastrointestinal disturbances.</p>
+                  <p><strong>Course Duration:</strong> Oral paste, typically given 1–2 times daily for 2–5 days or as
+                    directed by your veterinarian.</p>
+                  <p><strong>Additional Info:</strong> Contains probiotics, prebiotics, and kaolin for comprehensive
+                    digestive support. Palatable and easy to administer.</p>
+                  <p class="rating">Pet Owner Rating: ★★★★☆ (4.4/5)</p>
+                  <div class="prescription-bar">
+                    <div class="prescription-fill" style="width: 89%;"></div>
+                  </div>
+                  <div class="vote-buttons">
+                    <button class="like" onclick="vote(this, true)">👍 Like</button>
+                    <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                  </div>
+                  <p class="buyers-count">1180 customers bought this</p>
+                </div>
+              </div>
+
+              <div class="medicine" data-vote="92" data-buyers="1270">
+                <img src="./Medicines/Med14.jpg" alt="Fortiflora">
+                <div class="medicine-info">
+                  <h3>Fortiflora</h3>
+                  <p><strong>Used For:</strong> Promoting healthy digestion and managing diarrhea in cats.</p>
+                  <p><strong>Helps With:</strong> Contains beneficial probiotics to restore natural gut flora, improve
+                    stool quality, and support immune health during gastrointestinal upset.</p>
+                  <p><strong>Course Duration:</strong> Sprinkle one sachet on food daily for 7 days or as advised by
+                    your veterinarian.</p>
+                  <p><strong>Additional Info:</strong> Highly palatable, suitable for both kittens and adult cats, and
+                    often recommended during or after antibiotic therapy.</p>
+                  <p class="rating">Pet Owner Rating: ★★★★☆ (4.7/5)</p>
+                  <div class="prescription-bar">
+                    <div class="prescription-fill" style="width: 92%;"></div>
+                  </div>
+                  <div class="vote-buttons">
+                    <button class="like" onclick="vote(this, true)">👍 Like</button>
+                    <button class="dislike" onclick="vote(this, false)">👎 Dislike</button>
+                  </div>
+                  <p class="buyers-count">1270 customers bought this</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <script>
+            function vote(button, isLike) {
+              const medicine = button.closest('.medicine');
+              const fill = medicine.querySelector('.prescription-fill');
+              let percent = parseInt(fill.style.width);
+              if (isLike) {
+                percent = Math.min(100, percent + 5);
+              } else {
+                percent = Math.max(0, percent - 5);
+              }
+              fill.style.width = percent + '%';
+              fill.style.backgroundColor = percent >= 50 ? '#27ae60' : '#e74c3c';
+            }
+          </script>
+          <script>
+            document.addEventListener("DOMContentLoaded", function () {
+              const dropdowns = document.querySelectorAll(".dropdown");
+
+              dropdowns.forEach((dropdown) => {
+                const button = dropdown.querySelector(".dropbtn");
+                const icon = dropdown.querySelector(".toggle-icon");
+
+                button.addEventListener("click", function (e) {
+                  e.preventDefault();
+
+                  dropdowns.forEach(d => {
+                    if (d !== dropdown) {
+                      d.classList.remove("open");
+                      d.querySelector(".toggle-icon").textContent = "+";
+                    }
+                  });
+
+                  dropdown.classList.toggle("open");
+                  icon.textContent = dropdown.classList.contains("open") ? "−" : "+";
+                });
+              });
+
+              window.addEventListener("click", function (e) {
+                dropdowns.forEach(dropdown => {
+                  if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove("open");
+                    dropdown.querySelector(".toggle-icon").textContent = "+";
+                  }
+                });
+              });
+            });
+          </script>
+
+
+</body>
+
+</html>

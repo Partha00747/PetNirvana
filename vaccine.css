@@ -1,0 +1,309 @@
+   @import url('https://fonts.googleapis.com/css2?family=Aclonica&family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+   @import url('https://fonts.googleapis.com/css2?family=Agu+Display&family=Benne&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Edu+AU+VIC+WA+NT+Arrows:wght@400..700&family=Encode+Sans+SC:wght@100..900&family=Fresca&family=Fugaz+One&family=Gabriela&family=Gafata&family=Iceland&family=Lacquer&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Marko+One&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nabla&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=RocknRoll+One&family=Rubik:ital,wght@0,300..900;1,300..900&family=Snowburst+One&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Uncial+Antiqua&family=Varela+Round&family=Vibes&display=swap');
+
+   body {
+     margin: 0;
+     font-family: 'Segoe UI', Arial, sans-serif;
+     background: #e0f2ef;
+     color: #1b3a2f;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+   }
+
+   body::-webkit-scrollbar {
+     width: 15px;
+   }
+
+   body::-webkit-scrollbar-thumb {
+     background: #1b7f5a;
+     border-radius: 8px;
+   }
+
+   body::-webkit-scrollbar-track {
+     background: #e0f2ef;
+     border-radius: 8px;
+   }
+
+   .site-header {
+     background: #1b7f5a;
+     color: #fff;
+     letter-spacing: 1px;
+     padding: 0;
+   }
+
+   .nav-bar {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 18px 32px;
+     position: relative;
+   }
+
+   .header-title {
+     flex: 1;
+     text-align: center;
+     margin: 0;
+     font-size: 2rem;
+     font-weight: bold;
+     letter-spacing: 1px;
+     font-family: "Aclonica", sans-serif;
+     letter-spacing: 0.1em;
+   }
+
+   .nav-group {
+     display: flex;
+     gap: 50px;
+   }
+
+   .nav-btn {
+     background: #fff;
+     color: #1b7f5a;
+     padding: 8px 18px;
+     border: none;
+     border-radius: 6px;
+     text-decoration: none;
+     font-size: 1rem;
+     font-weight: 500;
+     transition: background 0.2s, color 0.2s;
+   }
+
+   .nav-btn:hover {
+     background: #145c43;
+     color: #fff;
+   }
+
+   @media (max-width: 700px) {
+     .nav-bar {
+       flex-direction: column;
+       gap: 10px;
+       padding: 10px;
+     }
+
+     .header-title {
+       order: -1;
+       margin-bottom: 10px;
+     }
+   }
+
+   .site-footer {
+     background: #1b7f5a;
+     color: #fff;
+     text-align: center;
+     padding: 18px 0;
+     letter-spacing: 1px;
+   }
+
+   .video-section {
+     width: 100vw;
+     padding: 0;
+     border-radius: 0;
+     max-width: 100vw;
+     overflow: hidden;
+   }
+
+   .video-section video {
+     width: 100vw;
+     height: 100vh;
+     object-fit: cover;
+     display: block;
+   }
+
+   .video-heading-overlay {
+     position: absolute;
+     top: 65%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     background: rgba(27, 127, 90, 0.93);
+     color: #fff;
+     padding: 24px 60px 34px 60px;
+     border-radius: 18px;
+     font-size: 2.2rem;
+     font-weight: bold;
+     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.14);
+     pointer-events: none;
+     text-align: center;
+     letter-spacing: 1px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 18px;
+   }
+
+   .prescription-upload-inside {
+     margin-top: 10px;
+     background: rgba(255, 255, 255, 0.10);
+     border-radius: 8px;
+     padding: 10px 20px;
+     pointer-events: auto;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+   }
+
+   .prescription-upload-inside h5 {
+     margin: 0 0 8px 0;
+     font-size: 1.05rem;
+     color: #fff;
+     font-weight: 500;
+   }
+
+   .prescription-upload-inside input[type="file"] {
+     display: none;
+   }
+
+   .prescription-upload-inside label {
+     background: #fff;
+     color: #1b7f5a;
+     padding: 6px 18px;
+     border-radius: 5px;
+     cursor: pointer;
+     font-size: 1rem;
+     font-weight: 500;
+     transition: background 0.2s, color 0.2s;
+     margin-bottom: 0;
+   }
+
+   .prescription-upload-inside label:hover {
+     background: #1b7f5a;
+     color: #fff;
+   }
+
+
+   .vaccine-showcase {
+     max-width: 1100px;
+     margin: 0 auto 40px auto;
+     padding: 0 16px;
+   }
+
+   .vaccine-showcase h3 {
+     margin-top: 70px;
+     text-align: center;
+     margin-bottom: 32px;
+     margin-left: 285px;
+     font-size: 2rem;
+     color: #1b7f5a;
+     font-family: "Mali", cursive;
+     border: 3px solid #1b7f5a;
+     border-radius: 12px;
+     padding: 16px 25px;
+     display: inline-block;
+     box-sizing: border-box;
+   }
+
+   .vaccine-list {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 20px;
+     justify-content: center;
+   }
+
+   .vaccine-card {
+     background: #fff;
+     border-radius: 18px;
+     box-shadow: 0 2px 16px rgba(27, 127, 90, 0.10);
+     width: 320px;
+     padding: 18px 18px 12px 18px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     transition: transform 0.2s, box-shadow 0.2s;
+   }
+
+   .vaccine-card:hover {
+     transform: translateY(-7px) scale(1.03);
+     box-shadow: 0 8px 32px rgba(27, 127, 90, 0.18);
+   }
+
+   .vaccine-img img {
+     width: 80px;
+     height: 80px;
+     object-fit: cover;
+     border-radius: 50%;
+     background: #e0f2ef;
+     margin-bottom: 12px;
+     border: 2px solid #1b7f5a22;
+   }
+
+   @media (max-width: 900px) {
+     .vaccine-list {
+       flex-direction: column;
+       align-items: center;
+     }
+
+     .vaccine-card {
+       width: 90vw;
+       max-width: 400px;
+     }
+   }
+
+   .vaccine-card {
+     background: #fff;
+     border-radius: 16px;
+     box-shadow: 0 2px 16px rgba(27, 127, 90, 0.10);
+     width: 320px;
+     padding: 18px 18px 12px 18px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     margin: 24px auto;
+   }
+
+   .vaccine-info h4 {
+     color: #1b7f5a;
+     margin: 8px 0 4px 0;
+     font-size: 1.28rem;
+     text-align: center;
+   }
+
+   .vaccine-info p {
+     margin: 4px 0;
+     font-size: 0.98rem;
+     color: #1b3a2f;
+   }
+
+   .price-row {
+     display: flex;
+     align-items: center;
+     margin-top: 10px;
+     gap: 12px;
+   }
+
+   .local-price {
+     text-decoration: line-through;
+     color: #888;
+     font-size: 1rem;
+   }
+
+   .our-price {
+     color: #1b7f5a;
+     font-size: 1.15rem;
+     font-weight: bold;
+   }
+
+   .discount-badge {
+     background: #e53935;
+     color: #fff;
+     font-size: 0.95rem;
+     font-weight: bold;
+     border-radius: 4px;
+     padding: 2px 8px;
+   }
+
+   .add-cart-btn {
+     margin-top: 14px;
+     width: 100%;
+     background: #1b7f5a;
+     color: #fff;
+     border: none;
+     border-radius: 4px;
+     padding: 10px 0;
+     font-size: 1.05rem;
+     font-weight: bold;
+     cursor: pointer;
+     transition: background 0.2s;
+   }
+
+   .add-cart-btn:hover {
+     background: #145c43;
+   }
